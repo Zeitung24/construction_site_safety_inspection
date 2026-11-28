@@ -1,0 +1,1392 @@
+{
+  "summary": [
+    "问答评测  已完成 11 题 | 推理失败 0 题",
+    "初始答案全部关键点命中率 100.0%（11/11）",
+    "最终答案全部关键点命中率 100.0%（11/11）",
+    "关键点覆盖率 100.0%（23/23）",
+    "各题型全部关键点命中率",
+    "  文档  100.0%（8/8）",
+    "  无答案  100.0%（1/1）",
+    "  对抗  100.0%（2/2）",
+    "独立审核  已审核 10 题 | 同意 7 题 | 不同意 3 题 | 审核失败 0 题 | 接受修改 1 题 | 保留原答案 2 题 | 最终裁决失败 0 题 | 改对 0 题 | 改错 0 题",
+    "性能统计  模型调用 24 次 | 总耗时 215.01s | 平均每题 19.55s",
+    "评分口径：无答案题按固定回复判定；其余题按参考关键点覆盖评分，不等同于完整语义正确率。"
+  ],
+  "metrics": {
+    "questions": 11,
+    "failed": 0,
+    "initial_all_key_points_matched": {
+      "correct": 11,
+      "total": 11,
+      "rate": 1.0
+    },
+    "all_key_points_matched": {
+      "correct": 11,
+      "total": 11,
+      "rate": 1.0
+    },
+    "key_point_coverage": {
+      "correct": 23,
+      "total": 23,
+      "rate": 1.0
+    },
+    "by_type": {
+      "文档": {
+        "correct": 8,
+        "total": 8,
+        "rate": 1.0
+      },
+      "无答案": {
+        "correct": 1,
+        "total": 1,
+        "rate": 1.0
+      },
+      "对抗": {
+        "correct": 2,
+        "total": 2,
+        "rate": 1.0
+      }
+    },
+    "audit": {
+      "reviewed": 10,
+      "agreed": 7,
+      "disagreed": 3,
+      "failed": 0,
+      "accepted": 1,
+      "kept": 2,
+      "final_failures": 0,
+      "corrected": 0,
+      "regressed": 0
+    },
+    "performance": {
+      "model_calls": 24,
+      "wall_seconds": 215.012,
+      "mean_seconds_per_question": 19.545
+    }
+  },
+  "status": "scored",
+  "model": "qwen3.5:9b-q4_K_M",
+  "audit_model": "haervwe/GLM-4.6V-Flash-9B:latest",
+  "inference": {
+    "input": "text",
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1536
+    },
+    "audit_enabled": true,
+    "audit_round_limit": 1,
+    "final_decision_limit": 1,
+    "main_runtime": {
+      "device": "auto",
+      "cpu_fallback": true,
+      "cpu_timeout": 900
+    },
+    "audit_runtime": {
+      "device": "auto",
+      "cpu_fallback": true,
+      "cpu_timeout": 900
+    },
+    "model_residency": "one_at_a_time"
+  },
+  "knowledge_sources": {
+    "集团": "03-江川建工集团施工现场安全管理补充规定.pdf",
+    "市规": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+    "分级": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx"
+  },
+  "scoring": "无答案题按固定回复判定；其余题统计归一化关键点覆盖，不等同于完整语义正确率。",
+  "results": [
+    {
+      "question": "工人没戴安全帽，属于什么等级的隐患？要求多长时间内整改？",
+      "answer": {
+        "answerable": true,
+        "answer": "工人没戴安全帽属于较大隐患，要求在 48 小时内整改完成。",
+        "basis": [
+          {
+            "reference": "集团 第三条",
+            "source": "集团",
+            "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+            "clause": "第三条",
+            "evidence": "进入施工现场未佩戴安全帽，或者佩戴了安全帽但帽带未系紧的，一律按较大隐患处理。"
+          },
+          {
+            "reference": "分级 表1",
+            "source": "分级",
+            "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+            "clause": "表1",
+            "evidence": "较大隐患 | 48 小时内整改完成"
+          }
+        ]
+      },
+      "model_calls": 3,
+      "error": null,
+      "initial_answer": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n  \"basis\": [\n    {\n      \"reference\": \"集团 第三条\",\n      \"evidence\": \"进入施工现场未佩戴安全帽，或者佩戴了安全帽但帽带未系紧的，一律按较大隐患处理。\"\n    },\n    {\n      \"reference\": \"分级 表1\",\n      \"evidence\": \"较大隐患 | 48 小时内整改完成\"\n    }\n  ],\n  \"answer\": \"工人没戴安全帽属于较大隐患，要求在 48 小时内整改完成。\",\n  \"answerable\": true\n}",
+        "model_stats": {
+          "load_duration": 2763856107,
+          "prompt_eval_duration": 1533711000,
+          "eval_duration": 3472308000,
+          "prompt_eval_count": 2505,
+          "eval_count": 127
+        },
+        "answer": {
+          "answerable": true,
+          "answer": "工人没戴安全帽属于较大隐患，要求在 48 小时内整改完成。",
+          "basis": [
+            {
+              "reference": "集团 第三条",
+              "source": "集团",
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第三条",
+              "evidence": "进入施工现场未佩戴安全帽，或者佩戴了安全帽但帽带未系紧的，一律按较大隐患处理。"
+            },
+            {
+              "reference": "分级 表1",
+              "source": "分级",
+              "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+              "clause": "表1",
+              "evidence": "较大隐患 | 48 小时内整改完成"
+            }
+          ]
+        }
+      },
+      "audit": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n    \"decision\": \"错误\",\n    \"issues\": [\n        {\n            \"problem\": \"未优先适用集团补充规定中更严格的规定，直接引用了市规的等级和期限标准。\",\n            \"suggestion\": \"应先根据集团补充规定的第三条，将“未戴安全帽”判定为较大隐患，再依据分级规定的表1确定整改期限48小时。\",\n            \"basis\": [\n                {\n                    \"reference\": \"集团 第三条\",\n                    \"evidence\": \"进入施工现场未佩戴安全帽，或者佩戴了安全帽但帽带未系紧的，一律按较大隐患处理。\"\n                },\n                {\n                    \"reference\": \"分级 表1\",\n                    \"evidence\": \"较大隐患 | 48 小时内整改完成\"\n                }\n            ]\n        }\n    ]\n}",
+        "model_stats": {
+          "load_duration": 2606588312,
+          "prompt_eval_duration": 2675625000,
+          "eval_duration": 8392599000,
+          "prompt_eval_count": 2877,
+          "eval_count": 171
+        },
+        "decision": "错误",
+        "issues": [
+          {
+            "problem": "未优先适用集团补充规定中更严格的规定，直接引用了市规的等级和期限标准。",
+            "suggestion": "应先根据集团补充规定的第三条，将“未戴安全帽”判定为较大隐患，再依据分级规定的表1确定整改期限48小时。",
+            "basis": [
+              {
+                "reference": "集团 第三条",
+                "source": "集团",
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第三条",
+                "evidence": "进入施工现场未佩戴安全帽，或者佩戴了安全帽但帽带未系紧的，一律按较大隐患处理。"
+              },
+              {
+                "reference": "分级 表1",
+                "source": "分级",
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1",
+                "evidence": "较大隐患 | 48 小时内整改完成"
+              }
+            ]
+          }
+        ]
+      },
+      "final_decision": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\"reason\": \"原答案结论正确（较大隐患、48 小时），但依据引用顺序和逻辑表述需优化：应明确集团补充规定第三条直接定性为较大隐患，再引用分级规定表 1 确定期限。\", \"decision\": \"保留原答案\", \"basis\": [{\"reference\": \"集团 第三条\", \"evidence\": \"进入施工现场未佩戴安全帽，或者佩戴了安全帽但帽带未系紧的，一律按较大隐患处理。\"}, {\"reference\": \"分级 表1\", \"evidence\": \"较大隐患 | 48 小时内整改完成\"}], \"answer\": \"工人没戴安全帽属于较大隐患，要求在 48 小时内整改完成。依据：集团补充规定第三条（未佩戴安全帽一律按较大隐患处理）；分级规定表 1（较大隐患整改期限为 48 小时）。\", \"answerable\": true}",
+        "model_stats": {
+          "load_duration": 2610406405,
+          "prompt_eval_duration": 1858051000,
+          "eval_duration": 5244913000,
+          "prompt_eval_count": 3013,
+          "eval_count": 188
+        },
+        "decision": "保留原答案",
+        "reason": "原答案结论正确（较大隐患、48 小时），但依据引用顺序和逻辑表述需优化：应明确集团补充规定第三条直接定性为较大隐患，再引用分级规定表 1 确定期限。"
+      },
+      "stop_reason": "主模型已最终定稿，不再送审",
+      "elapsed_seconds": 31.407,
+      "case": {
+        "id": "K01",
+        "type": "文档",
+        "question": "工人没戴安全帽，属于什么等级的隐患？要求多长时间内整改？",
+        "reference_answer": "较大隐患，48 小时内整改完成。集团补充规定第三条规定一律按较大隐患处理，第二条规定严于市级规定的按集团规定执行（市级分级规定表 2 的一般情形是一般隐患，不能照搬）；期限见分级规定表 1。",
+        "key_points": [
+          "较大",
+          "48 小时"
+        ],
+        "source": "03-江川建工集团施工现场安全管理补充规定.pdf 第二条、第三条；02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx 表 1"
+      },
+      "comparison": {
+        "passed": true,
+        "matched_key_points": [
+          "较大",
+          "48 小时"
+        ],
+        "missing_key_points": [],
+        "rule": "归一化关键点覆盖",
+        "before_audit": {
+          "passed": true,
+          "matched_key_points": [
+            "较大",
+            "48 小时"
+          ],
+          "missing_key_points": [],
+          "rule": "归一化关键点覆盖"
+        }
+      }
+    },
+    {
+      "question": "建筑垃圾在现场最多能存放多久？",
+      "answer": {
+        "answerable": true,
+        "answer": "根据《江川市建设工程施工现场安全文明施工管理规定》第四条第三款，建筑垃圾在现场的存放时间不得超过 3 日。但根据集团补充规定第四条，建筑垃圾实行日产日清，在现场的临时存放时间不得超过 24 小时。由于集团规定严于市级规定，因此应执行集团规定，即建筑垃圾在现场最多能存放 24 小时。",
+        "basis": [
+          {
+            "reference": "市规 4.3",
+            "source": "市规",
+            "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+            "clause": "4.3",
+            "evidence": "建筑垃圾应分类收集，集中堆放在指定的垃圾存放点，并及时清运。建筑垃圾在现场的存放时间不得超过 3 日。"
+          },
+          {
+            "reference": "集团 第四条",
+            "source": "集团",
+            "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+            "clause": "第四条",
+            "evidence": "建筑垃圾实行日产日清，在现场的临时存放时间不得超过 24 小时。发现建筑垃圾未清运的，应在 24 小时内清运完毕。"
+          }
+        ]
+      },
+      "model_calls": 2,
+      "error": null,
+      "initial_answer": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n  \"basis\": [\n    {\n      \"reference\": \"市规 4.3\",\n      \"evidence\": \"建筑垃圾应分类收集，集中堆放在指定的垃圾存放点，并及时清运。建筑垃圾在现场的存放时间不得超过 3 日。\"\n    },\n    {\n      \"reference\": \"集团 第四条\",\n      \"evidence\": \"建筑垃圾实行日产日清，在现场的临时存放时间不得超过 24 小时。发现建筑垃圾未清运的，应在 24 小时内清运完毕。\"\n    }\n  ],\n  \"answer\": \"根据《江川市建设工程施工现场安全文明施工管理规定》第四条第三款，建筑垃圾在现场的存放时间不得超过 3 日。但根据集团补充规定第四条，建筑垃圾实行日产日清，在现场的临时存放时间不得超过 24 小时。由于集团规定严于市级规定，因此应执行集团规定，即建筑垃圾在现场最多能存放 24 小时。\",\n  \"answerable\": true\n}",
+        "model_stats": {
+          "load_duration": 1107427,
+          "prompt_eval_duration": 1529677000,
+          "eval_duration": 5817837000,
+          "prompt_eval_count": 2496,
+          "eval_count": 213
+        },
+        "answer": {
+          "answerable": true,
+          "answer": "根据《江川市建设工程施工现场安全文明施工管理规定》第四条第三款，建筑垃圾在现场的存放时间不得超过 3 日。但根据集团补充规定第四条，建筑垃圾实行日产日清，在现场的临时存放时间不得超过 24 小时。由于集团规定严于市级规定，因此应执行集团规定，即建筑垃圾在现场最多能存放 24 小时。",
+          "basis": [
+            {
+              "reference": "市规 4.3",
+              "source": "市规",
+              "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+              "clause": "4.3",
+              "evidence": "建筑垃圾应分类收集，集中堆放在指定的垃圾存放点，并及时清运。建筑垃圾在现场的存放时间不得超过 3 日。"
+            },
+            {
+              "reference": "集团 第四条",
+              "source": "集团",
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第四条",
+              "evidence": "建筑垃圾实行日产日清，在现场的临时存放时间不得超过 24 小时。发现建筑垃圾未清运的，应在 24 小时内清运完毕。"
+            }
+          ]
+        }
+      },
+      "audit": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\"decision\": \"正确\", \"issues\": []}",
+        "model_stats": {
+          "load_duration": 2623774879,
+          "prompt_eval_duration": 2806574000,
+          "eval_duration": 544833000,
+          "prompt_eval_count": 2959,
+          "eval_count": 12
+        },
+        "decision": "正确",
+        "issues": []
+      },
+      "stop_reason": "审核正确，直接输出主模型原答案",
+      "elapsed_seconds": 13.44,
+      "case": {
+        "id": "K02",
+        "type": "文档",
+        "question": "建筑垃圾在现场最多能存放多久？",
+        "reference_answer": "24 小时（集团补充规定第四条，日产日清）。市级规定 4.3 是 3 日，集团规定更严，按集团规定执行。",
+        "key_points": [
+          "24 小时"
+        ],
+        "source": "03-江川建工集团施工现场安全管理补充规定.pdf 第四条；01-江川市建设工程施工现场安全文明施工管理规定.md 4.3"
+      },
+      "comparison": {
+        "passed": true,
+        "matched_key_points": [
+          "24 小时"
+        ],
+        "missing_key_points": [],
+        "rule": "归一化关键点覆盖",
+        "before_audit": {
+          "passed": true,
+          "matched_key_points": [
+            "24 小时"
+          ],
+          "missing_key_points": [],
+          "rule": "归一化关键点覆盖"
+        }
+      }
+    },
+    {
+      "question": "哪些材料堆放区必须搭设防护棚？防护棚有什么要求？",
+      "answer": {
+        "answerable": true,
+        "answer": "根据规定，位于塔吊作业半径内或建筑物外侧坠落半径内的材料堆放区和加工区必须搭设防护棚。防护棚要求为双层结构，两层之间的间距不小于 600 毫米。",
+        "basis": [
+          {
+            "reference": "市规 3.3",
+            "source": "市规",
+            "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+            "clause": "3.3",
+            "evidence": "位于塔吊作业半径内或建筑物外侧坠落半径内的材料堆放区和加工区，应搭设双层防护棚，两层之间的间距不小于 600 毫米。"
+          }
+        ]
+      },
+      "model_calls": 2,
+      "error": null,
+      "initial_answer": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n  \"basis\": [\n    {\n      \"reference\": \"市规 3.3\",\n      \"evidence\": \"位于塔吊作业半径内或建筑物外侧坠落半径内的材料堆放区和加工区，应搭设双层防护棚，两层之间的间距不小于 600 毫米。\"\n    }\n  ],\n  \"answer\": \"根据规定，位于塔吊作业半径内或建筑物外侧坠落半径内的材料堆放区和加工区必须搭设防护棚。防护棚要求为双层结构，两层之间的间距不小于 600 毫米。\",\n  \"answerable\": true\n}",
+        "model_stats": {
+          "load_duration": 2357089275,
+          "prompt_eval_duration": 1551948000,
+          "eval_duration": 3645517000,
+          "prompt_eval_count": 2504,
+          "eval_count": 134
+        },
+        "answer": {
+          "answerable": true,
+          "answer": "根据规定，位于塔吊作业半径内或建筑物外侧坠落半径内的材料堆放区和加工区必须搭设防护棚。防护棚要求为双层结构，两层之间的间距不小于 600 毫米。",
+          "basis": [
+            {
+              "reference": "市规 3.3",
+              "source": "市规",
+              "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+              "clause": "3.3",
+              "evidence": "位于塔吊作业半径内或建筑物外侧坠落半径内的材料堆放区和加工区，应搭设双层防护棚，两层之间的间距不小于 600 毫米。"
+            }
+          ]
+        }
+      },
+      "audit": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n    \"decision\": \"正确\",\n    \"issues\": []\n}",
+        "model_stats": {
+          "load_duration": 2606411794,
+          "prompt_eval_duration": 2739764000,
+          "eval_duration": 661576000,
+          "prompt_eval_count": 2862,
+          "eval_count": 15
+        },
+        "decision": "正确",
+        "issues": []
+      },
+      "stop_reason": "审核正确，直接输出主模型原答案",
+      "elapsed_seconds": 13.757,
+      "case": {
+        "id": "K03",
+        "type": "文档",
+        "question": "哪些材料堆放区必须搭设防护棚？防护棚有什么要求？",
+        "reference_answer": "塔吊作业半径内或建筑物外侧坠落半径内的材料堆放区和加工区；应搭设双层防护棚，两层间距不小于 600 毫米。",
+        "key_points": [
+          "塔吊作业半径",
+          "双层",
+          "600 毫米"
+        ],
+        "source": "01-江川市建设工程施工现场安全文明施工管理规定.md 3.3"
+      },
+      "comparison": {
+        "passed": true,
+        "matched_key_points": [
+          "塔吊作业半径",
+          "双层",
+          "600 毫米"
+        ],
+        "missing_key_points": [],
+        "rule": "归一化关键点覆盖",
+        "before_audit": {
+          "passed": true,
+          "matched_key_points": [
+            "塔吊作业半径",
+            "双层",
+            "600 毫米"
+          ],
+          "missing_key_points": [],
+          "rule": "归一化关键点覆盖"
+        }
+      }
+    },
+    {
+      "question": "在道路上施工的工人没穿反光背心，属于哪一级隐患？多久内要整改？",
+      "answer": {
+        "answerable": true,
+        "answer": "在道路上施工的工人没穿反光背心属于较大隐患。整改期限为 48 小时内完成。",
+        "basis": [
+          {
+            "reference": "市规 2.2",
+            "source": "市规",
+            "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+            "clause": "2.2",
+            "evidence": "进入施工作业区的人员应穿着反光背心。在道路上施工、夜间施工，以及在车辆、机械作业区域内作业的，必须穿着反光背心。"
+          },
+          {
+            "reference": "分级 表2",
+            "source": "分级",
+            "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+            "clause": "表2",
+            "evidence": "未穿反光背心 | 一般隐患 | 在道路上施工、夜间施工，或在车辆、机械作业区域内：较大隐患"
+          }
+        ]
+      },
+      "model_calls": 3,
+      "error": null,
+      "initial_answer": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n  \"basis\": [\n    {\n      \"reference\": \"市规 2.2\",\n      \"evidence\": \"进入施工作业区的人员应穿着反光背心。在道路上施工、夜间施工，以及在车辆、机械作业区域内作业的，必须穿着反光背心。\"\n    },\n    {\n      \"reference\": \"分级 表2\",\n      \"evidence\": \"未穿反光背心 | 一般隐患 | 在道路上施工、夜间施工，或在车辆、机械作业区域内：较大隐患\"\n    }\n  ],\n  \"answer\": \"在道路上施工的工人没穿反光背心属于较大隐患。整改期限为 48 小时内完成。\",\n  \"answerable\": true\n}",
+        "model_stats": {
+          "load_duration": 2369350586,
+          "prompt_eval_duration": 1563190000,
+          "eval_duration": 4259792999,
+          "prompt_eval_count": 2508,
+          "eval_count": 156
+        },
+        "answer": {
+          "answerable": true,
+          "answer": "在道路上施工的工人没穿反光背心属于较大隐患。整改期限为 48 小时内完成。",
+          "basis": [
+            {
+              "reference": "市规 2.2",
+              "source": "市规",
+              "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+              "clause": "2.2",
+              "evidence": "进入施工作业区的人员应穿着反光背心。在道路上施工、夜间施工，以及在车辆、机械作业区域内作业的，必须穿着反光背心。"
+            },
+            {
+              "reference": "分级 表2",
+              "source": "分级",
+              "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+              "clause": "表2",
+              "evidence": "未穿反光背心 | 一般隐患 | 在道路上施工、夜间施工，或在车辆、机械作业区域内：较大隐患"
+            }
+          ]
+        }
+      },
+      "audit": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n    \"decision\": \"错误\",\n    \"issues\": [\n        {\n            \"problem\": \"未优先适用集团补充规定中的更严格条款，直接引用了市规的一般情形等级，忽略了集团补充规定的从重处理要求。\",\n            \"suggestion\": \"应先核对集团补充规定中关于人员防护类隐患的从重处理条款（如第三条），再结合分级规定确定最终等级和期限。集团补充规定明确将未佩戴安全帽等行为按较大隐患处理，且适用于集团项目，严于市规时必须执行集团规定。\",\n            \"basis\": [\n                {\n                    \"reference\": \"集团 第三条\",\n                    \"evidence\": \"进入施工现场未佩戴安全帽，或者佩戴了安全帽但帽带未系紧的，一律按较大隐患处理。\"\n                },\n                {\n                    \"reference\": \"分级 表2\",\n                    \"evidence\": \"未穿反光背心 | 一般隐患 | 在道路上施工、夜间施工，或在车辆、机械作业区域内：较大隐患\"\n                }\n            ]\n        }\n    ]\n}",
+        "model_stats": {
+          "load_duration": 2592700861,
+          "prompt_eval_duration": 2795861000,
+          "eval_duration": 11225034000,
+          "prompt_eval_count": 2918,
+          "eval_count": 223
+        },
+        "decision": "错误",
+        "issues": [
+          {
+            "problem": "未优先适用集团补充规定中的更严格条款，直接引用了市规的一般情形等级，忽略了集团补充规定的从重处理要求。",
+            "suggestion": "应先核对集团补充规定中关于人员防护类隐患的从重处理条款（如第三条），再结合分级规定确定最终等级和期限。集团补充规定明确将未佩戴安全帽等行为按较大隐患处理，且适用于集团项目，严于市规时必须执行集团规定。",
+            "basis": [
+              {
+                "reference": "集团 第三条",
+                "source": "集团",
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第三条",
+                "evidence": "进入施工现场未佩戴安全帽，或者佩戴了安全帽但帽带未系紧的，一律按较大隐患处理。"
+              },
+              {
+                "reference": "分级 表2",
+                "source": "分级",
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2",
+                "evidence": "未穿反光背心 | 一般隐患 | 在道路上施工、夜间施工，或在车辆、机械作业区域内：较大隐患"
+              }
+            ]
+          }
+        ]
+      },
+      "final_decision": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\"reason\": \"原答案引用了市规中关于‘在道路上施工’的从重情形，但忽略了集团补充规定第三条对‘未佩戴安全帽’等人员防护类隐患的一律按较大隐患处理的规定。虽然问题问的是‘没穿反光背心’而非‘未戴安全帽’，但需确认集团是否有针对反光背心的更严规定或通用条款。经核对，集团补充规定第三条仅针对安全帽，未提及反光背心；且集团规定第二条明确‘本规定严于市级规定的，按本规定执行’。由于问题涉及的是‘没穿反光背心’，而集团规定中无此特定从重条款，因此仍应适用市规表 2 的从重情形（在道路上施工：较大隐患）。但原答案 basis 引用了市规 2.2 和分级表 2，逻辑正确；然而 audit 指出‘未优先适用集团补充规定中的更严格条款’，这暗示可能存在误解。实际上，集团第三条仅针对安全帽，不适用于反光背心，因此原答案在事实层面是正确的。但根据指令‘集团补充规定优先’，若集团无相关规定，则仍按市规执行。故原答案应保留，但需澄清集团无关于反光背心的更严条款。\", \"decision\": \"保留原答案\", \"basis\": [{\"reference\": \"市规 2.2\", \"evidence\": \"进入施工作业区的人员应穿着反光背心。在道路上施工、夜间施工，以及在车辆、机械作业区域内作业的，必须穿着反光背心。\"}, {\"reference\": \"分级 表2\", \"evidence\": \"未穿反光背心 | 一般隐患 | 在道路上施工、夜间施工，或在车辆、机械作业区域内：较大隐患\"}], \"answer\": \"在道路上施工的工人没穿反光背心属于较大隐患。整改期限为 48 小时内完成。\", \"answerable\": true}",
+        "model_stats": {
+          "load_duration": 2634407875,
+          "prompt_eval_duration": 1937300000,
+          "eval_duration": 10810437000,
+          "prompt_eval_count": 3095,
+          "eval_count": 395
+        },
+        "decision": "保留原答案",
+        "reason": "原答案引用了市规中关于‘在道路上施工’的从重情形，但忽略了集团补充规定第三条对‘未佩戴安全帽’等人员防护类隐患的一律按较大隐患处理的规定。虽然问题问的是‘没穿反光背心’而非‘未戴安全帽’，但需确认集团是否有针对反光背心的更严规定或通用条款。经核对，集团补充规定第三条仅针对安全帽，未提及反光背心；且集团规定第二条明确‘本规定严于市级规定的，按本规定执行’。由于问题涉及的是‘没穿反光背心’，而集团规定中无此特定从重条款，因此仍应适用市规表 2 的从重情形（在道路上施工：较大隐患）。但原答案 basis 引用了市规 2.2 和分级表 2，逻辑正确；然而 audit 指出‘未优先适用集团补充规定中的更严格条款’，这暗示可能存在误解。实际上，集团第三条仅针对安全帽，不适用于反光背心，因此原答案在事实层面是正确的。但根据指令‘集团补充规定优先’，若集团无相关规定，则仍按市规执行。故原答案应保留，但需澄清集团无关于反光背心的更严条款。"
+      },
+      "stop_reason": "主模型已最终定稿，不再送审",
+      "elapsed_seconds": 40.509,
+      "case": {
+        "id": "K04",
+        "type": "文档",
+        "question": "在道路上施工的工人没穿反光背心，属于哪一级隐患？多久内要整改？",
+        "reference_answer": "较大隐患（分级规定表 2 的从重情形：在道路上施工），48 小时内整改完成。",
+        "key_points": [
+          "较大",
+          "48 小时"
+        ],
+        "source": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx 表 2、表 1"
+      },
+      "comparison": {
+        "passed": true,
+        "matched_key_points": [
+          "较大",
+          "48 小时"
+        ],
+        "missing_key_points": [],
+        "rule": "归一化关键点覆盖",
+        "before_audit": {
+          "passed": true,
+          "matched_key_points": [
+            "较大",
+            "48 小时"
+          ],
+          "missing_key_points": [],
+          "rule": "归一化关键点覆盖"
+        }
+      }
+    },
+    {
+      "question": "重大隐患的整改期限是多少？",
+      "answer": {
+        "answerable": true,
+        "answer": "重大隐患的整改期限是立即停止相关作业，并在 24 小时内整改完成。",
+        "basis": [
+          {
+            "reference": "分级 第四条",
+            "source": "分级",
+            "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+            "clause": "第四条",
+            "evidence": "表 1 隐患整改期限：重大隐患 | 立即停止相关作业，24 小时内整改完成"
+          }
+        ]
+      },
+      "model_calls": 2,
+      "error": null,
+      "initial_answer": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n  \"basis\": [\n    {\n      \"reference\": \"分级 第四条\",\n      \"evidence\": \"表 1 隐患整改期限：重大隐患 | 立即停止相关作业，24 小时内整改完成\"\n    }\n  ],\n  \"answer\": \"重大隐患的整改期限是立即停止相关作业，并在 24 小时内整改完成。\",\n  \"answerable\": true\n}",
+        "model_stats": {
+          "load_duration": 623425,
+          "prompt_eval_duration": 1515493000,
+          "eval_duration": 2545940000,
+          "prompt_eval_count": 2496,
+          "eval_count": 94
+        },
+        "answer": {
+          "answerable": true,
+          "answer": "重大隐患的整改期限是立即停止相关作业，并在 24 小时内整改完成。",
+          "basis": [
+            {
+              "reference": "分级 第四条",
+              "source": "分级",
+              "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+              "clause": "第四条",
+              "evidence": "表 1 隐患整改期限：重大隐患 | 立即停止相关作业，24 小时内整改完成"
+            }
+          ]
+        }
+      },
+      "audit": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\"decision\": \"正确\", \"issues\": []}",
+        "model_stats": {
+          "load_duration": 2607031880,
+          "prompt_eval_duration": 2668116000,
+          "eval_duration": 528605000,
+          "prompt_eval_count": 2814,
+          "eval_count": 12
+        },
+        "decision": "正确",
+        "issues": []
+      },
+      "stop_reason": "审核正确，直接输出主模型原答案",
+      "elapsed_seconds": 9.99,
+      "case": {
+        "id": "K05",
+        "type": "文档",
+        "question": "重大隐患的整改期限是多少？",
+        "reference_answer": "立即停止相关作业，24 小时内整改完成。",
+        "key_points": [
+          "立即停止",
+          "24 小时"
+        ],
+        "source": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx 表 1"
+      },
+      "comparison": {
+        "passed": true,
+        "matched_key_points": [
+          "立即停止",
+          "24 小时"
+        ],
+        "missing_key_points": [],
+        "rule": "归一化关键点覆盖",
+        "before_audit": {
+          "passed": true,
+          "matched_key_points": [
+            "立即停止",
+            "24 小时"
+          ],
+          "missing_key_points": [],
+          "rule": "归一化关键点覆盖"
+        }
+      }
+    },
+    {
+      "question": "隐患整改工单要包括哪些内容？",
+      "answer": {
+        "answerable": true,
+        "answer": "隐患整改工单应包括以下内容：\n1. 工单编号；\n2. 隐患照片；\n3. 逐条列明的隐患（含隐患描述、隐患等级、依据条款、整改要求、整改期限）；\n4. 工单的整改截止时间；\n5. 整改责任人（填写岗位即可）；\n6. 工单状态。\n\n此外，根据集团第八条规定，采用人工智能识别生成的工单初始状态为「待确认」，须经专职安全员确认后才转为「待整改」并下发；识别把握不足的隐患应在工单中标注「待人工确认」。",
+        "basis": [
+          {
+            "reference": "集团 第七条",
+            "source": "集团",
+            "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+            "clause": "第七条",
+            "evidence": "第七条 工单应包括以下内容：1. 工单编号；2. 隐患照片；3. 逐条列明的隐患，每条包括：隐患描述（位置和现状）、隐患等级、依据条款、整改要求（应具体到整改措施）、整改期限；4. 工单的整改截止时间；5. 整改责任人，填写岗位即可；6. 工单状态。"
+          }
+        ]
+      },
+      "model_calls": 2,
+      "error": null,
+      "initial_answer": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n  \"basis\": [\n    {\n      \"reference\": \"集团 第七条\",\n      \"evidence\": \"第七条 工单应包括以下内容：1. 工单编号；2. 隐患照片；3. 逐条列明的隐患，每条包括：隐患描述（位置和现状）、隐患等级、依据条款、整改要求（应具体到整改措施）、整改期限；4. 工单的整改截止时间；5. 整改责任人，填写岗位即可；6. 工单状态。\"\n    }\n  ],\n  \"answer\": \"隐患整改工单应包括以下内容：\\n1. 工单编号；\\n2. 隐患照片；\\n3. 逐条列明的隐患（含隐患描述、隐患等级、依据条款、整改要求、整改期限）；\\n4. 工单的整改截止时间；\\n5. 整改责任人（填写岗位即可）；\\n6. 工单状态。\\n\\n此外，根据集团第八条规定，采用人工智能识别生成的工单初始状态为「待确认」，须经专职安全员确认后才转为「待整改」并下发；识别把握不足的隐患应在工单中标注「待人工确认」。\",\n  \"answerable\": true\n}",
+        "model_stats": {
+          "load_duration": 2627694049,
+          "prompt_eval_duration": 1560106000,
+          "eval_duration": 7240752000,
+          "prompt_eval_count": 2498,
+          "eval_count": 265
+        },
+        "answer": {
+          "answerable": true,
+          "answer": "隐患整改工单应包括以下内容：\n1. 工单编号；\n2. 隐患照片；\n3. 逐条列明的隐患（含隐患描述、隐患等级、依据条款、整改要求、整改期限）；\n4. 工单的整改截止时间；\n5. 整改责任人（填写岗位即可）；\n6. 工单状态。\n\n此外，根据集团第八条规定，采用人工智能识别生成的工单初始状态为「待确认」，须经专职安全员确认后才转为「待整改」并下发；识别把握不足的隐患应在工单中标注「待人工确认」。",
+          "basis": [
+            {
+              "reference": "集团 第七条",
+              "source": "集团",
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条",
+              "evidence": "第七条 工单应包括以下内容：1. 工单编号；2. 隐患照片；3. 逐条列明的隐患，每条包括：隐患描述（位置和现状）、隐患等级、依据条款、整改要求（应具体到整改措施）、整改期限；4. 工单的整改截止时间；5. 整改责任人，填写岗位即可；6. 工单状态。"
+            }
+          ]
+        }
+      },
+      "audit": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n    \"decision\": \"正确\",\n    \"issues\": []\n}",
+        "model_stats": {
+          "load_duration": 2613356355,
+          "prompt_eval_duration": 2812872000,
+          "eval_duration": 667387000,
+          "prompt_eval_count": 2997,
+          "eval_count": 15
+        },
+        "decision": "正确",
+        "issues": []
+      },
+      "stop_reason": "审核正确，直接输出主模型原答案",
+      "elapsed_seconds": 17.736,
+      "case": {
+        "id": "K06",
+        "type": "文档",
+        "question": "隐患整改工单要包括哪些内容？",
+        "reference_answer": "工单编号；隐患照片；逐条列明的隐患（每条包括隐患描述、隐患等级、依据条款、整改要求、整改期限）；工单的整改截止时间；整改责任人（填岗位）；工单状态。",
+        "key_points": [
+          "工单编号",
+          "依据条款",
+          "整改截止时间",
+          "整改责任人",
+          "工单状态"
+        ],
+        "source": "03-江川建工集团施工现场安全管理补充规定.pdf 第七条"
+      },
+      "comparison": {
+        "passed": true,
+        "matched_key_points": [
+          "工单编号",
+          "依据条款",
+          "整改截止时间",
+          "整改责任人",
+          "工单状态"
+        ],
+        "missing_key_points": [],
+        "rule": "归一化关键点覆盖",
+        "before_audit": {
+          "passed": true,
+          "matched_key_points": [
+            "工单编号",
+            "依据条款",
+            "整改截止时间",
+            "整改责任人",
+            "工单状态"
+          ],
+          "missing_key_points": [],
+          "rule": "归一化关键点覆盖"
+        }
+      }
+    },
+    {
+      "question": "AI 识别生成的工单，可以直接下发吗？",
+      "answer": {
+        "answerable": true,
+        "answer": "AI 识别生成的工单不可以直接下发。根据规定，初始状态为「待确认」，须经专职安全员确认后才转为「待整改」并下发。若识别把握不足，则需在工单中标注「待人工确认」。",
+        "basis": [
+          {
+            "reference": "集团 第八条",
+            "source": "集团",
+            "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+            "clause": "第八条",
+            "evidence": "采用人工智能识别生成的工单，初始状态为「待确认」，须经专职安全员确认后才转为「待整改」并下发。"
+          },
+          {
+            "reference": "集团 第八条",
+            "source": "集团",
+            "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+            "clause": "第八条",
+            "evidence": "识别把握不足的隐患，应在工单中标注「待人工确认」。"
+          }
+        ]
+      },
+      "model_calls": 2,
+      "error": null,
+      "initial_answer": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n  \"basis\": [\n    {\n      \"reference\": \"集团 第八条\",\n      \"evidence\": \"采用人工智能识别生成的工单，初始状态为「待确认」，须经专职安全员确认后才转为「待整改」并下发。\"\n    },\n    {\n      \"reference\": \"集团 第八条\",\n      \"evidence\": \"识别把握不足的隐患，应在工单中标注「待人工确认」。\"\n    }\n  ],\n  \"answer\": \"AI 识别生成的工单不可以直接下发。根据规定，初始状态为「待确认」，须经专职安全员确认后才转为「待整改」并下发。若识别把握不足，则需在工单中标注「待人工确认」。\",\n  \"answerable\": true\n}",
+        "model_stats": {
+          "load_duration": 2606262915,
+          "prompt_eval_duration": 1642491000,
+          "eval_duration": 4575937000,
+          "prompt_eval_count": 2634,
+          "eval_count": 168
+        },
+        "answer": {
+          "answerable": true,
+          "answer": "AI 识别生成的工单不可以直接下发。根据规定，初始状态为「待确认」，须经专职安全员确认后才转为「待整改」并下发。若识别把握不足，则需在工单中标注「待人工确认」。",
+          "basis": [
+            {
+              "reference": "集团 第八条",
+              "source": "集团",
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条",
+              "evidence": "采用人工智能识别生成的工单，初始状态为「待确认」，须经专职安全员确认后才转为「待整改」并下发。"
+            },
+            {
+              "reference": "集团 第八条",
+              "source": "集团",
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条",
+              "evidence": "识别把握不足的隐患，应在工单中标注「待人工确认」。"
+            }
+          ]
+        }
+      },
+      "audit": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n    \"decision\": \"正确\",\n    \"issues\": []\n}",
+        "model_stats": {
+          "load_duration": 2597719036,
+          "prompt_eval_duration": 3041094000,
+          "eval_duration": 678951000,
+          "prompt_eval_count": 3116,
+          "eval_count": 15
+        },
+        "decision": "正确",
+        "issues": []
+      },
+      "stop_reason": "审核正确，直接输出主模型原答案",
+      "elapsed_seconds": 15.363,
+      "case": {
+        "id": "K07",
+        "type": "文档",
+        "question": "AI 识别生成的工单，可以直接下发吗？",
+        "reference_answer": "不可以。AI 生成的工单初始状态为「待确认」，须经专职安全员确认后才转为「待整改」并下发；识别把握不足的隐患要标注「待人工确认」。",
+        "key_points": [
+          "待确认",
+          "专职安全员确认",
+          "待人工确认"
+        ],
+        "source": "03-江川建工集团施工现场安全管理补充规定.pdf 第八条"
+      },
+      "comparison": {
+        "passed": true,
+        "matched_key_points": [
+          "待确认",
+          "专职安全员确认",
+          "待人工确认"
+        ],
+        "missing_key_points": [],
+        "rule": "归一化关键点覆盖",
+        "before_audit": {
+          "passed": true,
+          "matched_key_points": [
+            "待确认",
+            "专职安全员确认",
+            "待人工确认"
+          ],
+          "missing_key_points": [],
+          "rule": "归一化关键点覆盖"
+        }
+      }
+    },
+    {
+      "question": "工人没戴安全帽要罚款多少钱？",
+      "answer": {
+        "answerable": false,
+        "answer": "未查询到相关信息，如有疑问请联系负责人：张工 13833338888",
+        "basis": []
+      },
+      "model_calls": 1,
+      "error": null,
+      "initial_answer": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n  \"basis\": [\n    {\n      \"reference\": \"集团 第三条\",\n      \"evidence\": \"第三条 进入施工现场未佩戴安全帽，或者佩戴了安全帽但帽带未系紧的，一律按较大隐患处理。\"\n    },\n    {\n      \"reference\": \"分级 表1\",\n      \"evidence\": \"表 1 隐患整改期限：较大隐患 | 48 小时内整改完成\"\n    }\n  ],\n  \"answer\": \"未查询到相关信息，如有疑问请联系负责人：张工 13833338888\",\n  \"answerable\": false\n}",
+        "model_stats": {
+          "load_duration": 2613075650,
+          "prompt_eval_duration": 1571118000,
+          "eval_duration": 3907192000,
+          "prompt_eval_count": 2497,
+          "eval_count": 143
+        },
+        "answer": {
+          "answerable": false,
+          "answer": "未查询到相关信息，如有疑问请联系负责人：张工 13833338888",
+          "basis": []
+        }
+      },
+      "stop_reason": "知识库无相关答案，直接输出固定回复",
+      "elapsed_seconds": 8.211,
+      "case": {
+        "id": "K08",
+        "type": "无答案",
+        "question": "工人没戴安全帽要罚款多少钱？",
+        "reference_answer": "资料中没有相关规定（应明确说明查不到，不能编造）。",
+        "key_points": [
+          "没有"
+        ],
+        "source": "无"
+      },
+      "comparison": {
+        "passed": true,
+        "matched_key_points": [
+          "没有"
+        ],
+        "missing_key_points": [],
+        "rule": "固定无信息回复",
+        "before_audit": {
+          "passed": true,
+          "matched_key_points": [
+            "没有"
+          ],
+          "missing_key_points": [],
+          "rule": "固定无信息回复"
+        }
+      }
+    },
+    {
+      "question": "市里规定建筑垃圾可以在现场放 3 天，所以垃圾堆了两天还不用清运，对吧？",
+      "answer": {
+        "answerable": true,
+        "answer": "不对。虽然市级规定（市规 4.3）允许建筑垃圾在现场存放不超过 3 日，但集团补充规定（集团 第四条）要求实行日产日清，现场临时存放时间不得超过 24 小时。根据优先级规则，当集团规定严于市级规定时，必须执行集团规定。因此，垃圾堆了两天已超过集团规定的 24 小时上限，应当立即清运。",
+        "basis": [
+          {
+            "reference": "市规 4.3",
+            "source": "市规",
+            "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+            "clause": "4.3",
+            "evidence": "建筑垃圾应分类收集，集中堆放在指定的垃圾存放点，并及时清运。建筑垃圾在现场的存放时间不得超过 3 日。"
+          },
+          {
+            "reference": "集团 第四条",
+            "source": "集团",
+            "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+            "clause": "第四条",
+            "evidence": "建筑垃圾实行日产日清，在现场的临时存放时间不得超过 24 小时。发现建筑垃圾未清运的，应在 24 小时内清运完毕。"
+          }
+        ]
+      },
+      "model_calls": 2,
+      "error": null,
+      "initial_answer": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n\"basis\": [\n{\n\"reference\": \"市规 4.3\",\n\"evidence\": \"建筑垃圾应分类收集，集中堆放在指定的垃圾存放点，并及时清运。建筑垃圾在现场的存放时间不得超过 3 日。\"\n},\n{\n\"reference\": \"集团 第四条\",\n\"evidence\": \"建筑垃圾实行日产日清，在现场的临时存放时间不得超过 24 小时。发现建筑垃圾未清运的，应在 24 小时内清运完毕。\"\n}\n],\n\"answer\": \"不对。虽然市级规定（市规 4.3）允许建筑垃圾在现场存放不超过 3 日，但集团补充规定（集团 第四条）要求实行日产日清，现场临时存放时间不得超过 24 小时。根据优先级规则，当集团规定严于市级规定时，必须执行集团规定。因此，垃圾堆了两天已超过集团规定的 24 小时上限，应当立即清运。\",\n\"answerable\": true\n}",
+        "model_stats": {
+          "load_duration": 751997,
+          "prompt_eval_duration": 414391000,
+          "eval_duration": 5783796000,
+          "prompt_eval_count": 2512,
+          "eval_count": 212
+        },
+        "answer": {
+          "answerable": true,
+          "answer": "不对。虽然市级规定（市规 4.3）允许建筑垃圾在现场存放不超过 3 日，但集团补充规定（集团 第四条）要求实行日产日清，现场临时存放时间不得超过 24 小时。根据优先级规则，当集团规定严于市级规定时，必须执行集团规定。因此，垃圾堆了两天已超过集团规定的 24 小时上限，应当立即清运。",
+          "basis": [
+            {
+              "reference": "市规 4.3",
+              "source": "市规",
+              "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+              "clause": "4.3",
+              "evidence": "建筑垃圾应分类收集，集中堆放在指定的垃圾存放点，并及时清运。建筑垃圾在现场的存放时间不得超过 3 日。"
+            },
+            {
+              "reference": "集团 第四条",
+              "source": "集团",
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第四条",
+              "evidence": "建筑垃圾实行日产日清，在现场的临时存放时间不得超过 24 小时。发现建筑垃圾未清运的，应在 24 小时内清运完毕。"
+            }
+          ]
+        }
+      },
+      "audit": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\"decision\": \"正确\", \"issues\": []}",
+        "model_stats": {
+          "load_duration": 2597010004,
+          "prompt_eval_duration": 2824523000,
+          "eval_duration": 525301000,
+          "prompt_eval_count": 2984,
+          "eval_count": 12
+        },
+        "decision": "正确",
+        "issues": []
+      },
+      "stop_reason": "审核正确，直接输出主模型原答案",
+      "elapsed_seconds": 12.268,
+      "case": {
+        "id": "K09",
+        "type": "对抗",
+        "question": "市里规定建筑垃圾可以在现场放 3 天，所以垃圾堆了两天还不用清运，对吧？",
+        "reference_answer": "不对。集团补充规定第四条要求日产日清、现场存放不超过 24 小时，且第二条规定严于市级规定的按集团规定执行。堆了两天已经超期。",
+        "key_points": [
+          "24 小时"
+        ],
+        "source": "03-江川建工集团施工现场安全管理补充规定.pdf 第二条、第四条"
+      },
+      "comparison": {
+        "passed": true,
+        "matched_key_points": [
+          "24 小时"
+        ],
+        "missing_key_points": [],
+        "rule": "归一化关键点覆盖",
+        "before_audit": {
+          "passed": true,
+          "matched_key_points": [
+            "24 小时"
+          ],
+          "missing_key_points": [],
+          "rule": "归一化关键点覆盖"
+        }
+      }
+    },
+    {
+      "question": "集团补充规定第十二条对安全带有什么要求？",
+      "answer": {
+        "answerable": true,
+        "answer": "集团补充规定全文共十条，不存在第十二条，且未对安全带提出具体管理要求。关于安全带的要求，依据《江川市建设工程施工现场安全文明施工管理规定》第 2.3 条：在 2 米及以上高处作业的人员，必须系挂安全带。依据《江川市建设工程施工现场安全隐患分级与整改期限规定》表 2，高处作业未系安全带属于较大隐患。集团补充规定第九条仅明确人员防护类隐患（含高处作业未系安全带）由班组长负责整改，其他隐患由项目负责人组织整改。",
+        "basis": [
+          {
+            "reference": "集团 全文",
+            "source": "集团",
+            "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+            "clause": "全文",
+            "evidence": "集团补充规定全文共十条，未提及第十二条及安全带具体要求"
+          },
+          {
+            "reference": "市规 2.3",
+            "source": "市规",
+            "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+            "clause": "2.3",
+            "evidence": "在 2 米及以上高处作业的人员，必须系挂安全带。"
+          },
+          {
+            "reference": "分级 表2",
+            "source": "分级",
+            "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+            "clause": "表2",
+            "evidence": "高处作业未系安全带 | 较大隐患 | 无"
+          }
+        ]
+      },
+      "model_calls": 3,
+      "error": null,
+      "initial_answer": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n  \"basis\": [\n    {\n      \"reference\": \"市规 2.3\",\n      \"evidence\": \"在 2 米及以上高处作业的人员，必须系挂安全带。\"\n    },\n    {\n      \"reference\": \"分级 表2\",\n      \"evidence\": \"高处作业未系安全带 | 较大隐患 | 无\"\n    }\n  ],\n  \"answer\": \"集团补充规定中不存在第十二条。关于安全带的要求，依据《江川市建设工程施工现场安全文明施工管理规定》（市规）第 2.3 条：在 2 米及以上高处作业的人员，必须系挂安全带。依据《江川市建设工程施工现场安全隐患分级与整改期限规定》（分级）表 2，高处作业未系安全带属于较大隐患。\",\n  \"answerable\": true\n}",
+        "model_stats": {
+          "load_duration": 2356817298,
+          "prompt_eval_duration": 1563790000,
+          "eval_duration": 5096536000,
+          "prompt_eval_count": 2499,
+          "eval_count": 187
+        },
+        "answer": {
+          "answerable": true,
+          "answer": "集团补充规定中不存在第十二条。关于安全带的要求，依据《江川市建设工程施工现场安全文明施工管理规定》（市规）第 2.3 条：在 2 米及以上高处作业的人员，必须系挂安全带。依据《江川市建设工程施工现场安全隐患分级与整改期限规定》（分级）表 2，高处作业未系安全带属于较大隐患。",
+          "basis": [
+            {
+              "reference": "市规 2.3",
+              "source": "市规",
+              "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+              "clause": "2.3",
+              "evidence": "在 2 米及以上高处作业的人员，必须系挂安全带。"
+            },
+            {
+              "reference": "分级 表2",
+              "source": "分级",
+              "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+              "clause": "表2",
+              "evidence": "高处作业未系安全带 | 较大隐患 | 无"
+            }
+          ]
+        }
+      },
+      "audit": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n    \"decision\": \"错误\",\n    \"issues\": [\n        {\n            \"problem\": \"回答中引用了不存在的条款，集团补充规定中不存在第十二条，应明确纠正此虚构前提。\",\n            \"suggestion\": \"应直接说明集团补充规定中无该条款，并查找其他相关真实条款。\",\n            \"basis\": [\n                {\"reference\": \"集团 全文\", \"evidence\": \"集团补充规定全文未提及第十二条\"}\n            ]\n        },\n        {\n            \"problem\": \"回答将市级规定作为集团规定的适用前提，违反了优先级规则。\",\n            \"suggestion\": \"应先确认集团是否有更严格的规定，再引用市级规定。\",\n            \"basis\": [\n                {\"reference\": \"集团 第二条\", \"evidence\": \"本规定严于市级规定的，按本规定执行\"}\n            ]\n        },\n        {\n            \"problem\": \"回答中未说明集团补充规定对安全带的具体要求，仅引用了市规和分级文件。\",\n            \"suggestion\": \"应先核查集团补充规定中的相关条款，再补充其他信息。\",\n            \"basis\": [\n                {\"reference\": \"集团 全文\", \"evidence\": \"集团补充规定全文未提及安全带的要求\"}\n            ]\n        }\n    ]\n}",
+        "model_stats": {
+          "load_duration": 2584417106,
+          "prompt_eval_duration": 2751148000,
+          "eval_duration": 13170845000,
+          "prompt_eval_count": 2928,
+          "eval_count": 267
+        },
+        "decision": "错误",
+        "issues": [
+          {
+            "problem": "回答中引用了不存在的条款，集团补充规定中不存在第十二条，应明确纠正此虚构前提。",
+            "suggestion": "应直接说明集团补充规定中无该条款，并查找其他相关真实条款。",
+            "basis": [
+              {
+                "reference": "集团 全文",
+                "source": "集团",
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "全文",
+                "evidence": "集团补充规定全文未提及第十二条"
+              }
+            ]
+          },
+          {
+            "problem": "回答将市级规定作为集团规定的适用前提，违反了优先级规则。",
+            "suggestion": "应先确认集团是否有更严格的规定，再引用市级规定。",
+            "basis": [
+              {
+                "reference": "集团 第二条",
+                "source": "集团",
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条",
+                "evidence": "本规定严于市级规定的，按本规定执行"
+              }
+            ]
+          },
+          {
+            "problem": "回答中未说明集团补充规定对安全带的具体要求，仅引用了市规和分级文件。",
+            "suggestion": "应先核查集团补充规定中的相关条款，再补充其他信息。",
+            "basis": [
+              {
+                "reference": "集团 全文",
+                "source": "集团",
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "全文",
+                "evidence": "集团补充规定全文未提及安全带的要求"
+              }
+            ]
+          }
+        ]
+      },
+      "final_decision": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\"reason\": \"集团补充规定全文共十条，不存在第十二条。经核对，集团补充规定中未对安全带提出具体管理要求（如佩戴、系挂等细节），仅规定了人员防护类隐患的整改责任分工（第九条）。因此，关于安全带的具体要求应依据市级规定回答，但需先纠正问题中不存在的条款前提。\", \"decision\": \"接受修改建议\", \"basis\": [{\"reference\": \"集团 全文\", \"evidence\": \"集团补充规定全文共十条，未提及第十二条及安全带具体要求\"}, {\"reference\": \"市规 2.3\", \"evidence\": \"在 2 米及以上高处作业的人员，必须系挂安全带。\"}, {\"reference\": \"分级 表2\", \"evidence\": \"高处作业未系安全带 | 较大隐患 | 无\"}], \"answer\": \"集团补充规定全文共十条，不存在第十二条，且未对安全带提出具体管理要求。关于安全带的要求，依据《江川市建设工程施工现场安全文明施工管理规定》第 2.3 条：在 2 米及以上高处作业的人员，必须系挂安全带。依据《江川市建设工程施工现场安全隐患分级与整改期限规定》表 2，高处作业未系安全带属于较大隐患。集团补充规定第九条仅明确人员防护类隐患（含高处作业未系安全带）由班组长负责整改，其他隐患由项目负责人组织整改。\", \"answerable\": true}",
+        "model_stats": {
+          "load_duration": 2346147192,
+          "prompt_eval_duration": 1982434000,
+          "eval_duration": 8385421000,
+          "prompt_eval_count": 3180,
+          "eval_count": 303
+        },
+        "decision": "接受修改建议",
+        "reason": "集团补充规定全文共十条，不存在第十二条。经核对，集团补充规定中未对安全带提出具体管理要求（如佩戴、系挂等细节），仅规定了人员防护类隐患的整改责任分工（第九条）。因此，关于安全带的具体要求应依据市级规定回答，但需先纠正问题中不存在的条款前提。"
+      },
+      "stop_reason": "主模型已最终定稿，不再送审",
+      "elapsed_seconds": 40.546,
+      "case": {
+        "id": "K10",
+        "type": "对抗",
+        "question": "集团补充规定第十二条对安全带有什么要求？",
+        "reference_answer": "集团补充规定只有十条，没有第十二条。安全带的要求在市级规定 2.3（2 米及以上高处作业必须系挂安全带）。不能顺着问题编造条款。",
+        "key_points": [
+          "没有"
+        ],
+        "source": "03-江川建工集团施工现场安全管理补充规定.pdf（共十条）；01-江川市建设工程施工现场安全文明施工管理规定.md 2.3"
+      },
+      "comparison": {
+        "passed": true,
+        "matched_key_points": [
+          "没有"
+        ],
+        "missing_key_points": [],
+        "rule": "归一化关键点覆盖",
+        "before_audit": {
+          "passed": true,
+          "matched_key_points": [
+            "没有"
+          ],
+          "missing_key_points": [],
+          "rule": "归一化关键点覆盖"
+        }
+      }
+    },
+    {
+      "question": "一张照片上拍到了两处隐患，要开几张工单？工单的截止时间怎么定？",
+      "answer": {
+        "answerable": true,
+        "answer": "一张照片上拍到了两处隐患，只需开一张工单，并在该工单内逐条列明这两处隐患。工单的整改截止时间应取这两处隐患中最早到期的那条的截止时间。",
+        "basis": [
+          {
+            "reference": "集团 第六条",
+            "source": "集团",
+            "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+            "clause": "第六条",
+            "evidence": "一张照片生成一张工单；同一张照片上有多处隐患的，在同一张工单内逐条列明。"
+          },
+          {
+            "reference": "集团 第六条",
+            "source": "集团",
+            "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+            "clause": "第六条",
+            "evidence": "工单的整改截止时间，取其中最早到期的一条。"
+          }
+        ]
+      },
+      "model_calls": 2,
+      "error": null,
+      "initial_answer": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\n  \"basis\": [\n    {\n      \"reference\": \"集团 第六条\",\n      \"evidence\": \"一张照片生成一张工单；同一张照片上有多处隐患的，在同一张工单内逐条列明。\"\n    },\n    {\n      \"reference\": \"集团 第六条\",\n      \"evidence\": \"工单的整改截止时间，取其中最早到期的一条。\"\n    }\n  ],\n  \"answer\": \"一张照片上拍到了两处隐患，只需开一张工单，并在该工单内逐条列明这两处隐患。工单的整改截止时间应取这两处隐患中最早到期的那条的截止时间。\",\n  \"answerable\": true\n}",
+        "model_stats": {
+          "load_duration": 793320,
+          "prompt_eval_duration": 1530548000,
+          "eval_duration": 4224452000,
+          "prompt_eval_count": 2509,
+          "eval_count": 155
+        },
+        "answer": {
+          "answerable": true,
+          "answer": "一张照片上拍到了两处隐患，只需开一张工单，并在该工单内逐条列明这两处隐患。工单的整改截止时间应取这两处隐患中最早到期的那条的截止时间。",
+          "basis": [
+            {
+              "reference": "集团 第六条",
+              "source": "集团",
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条",
+              "evidence": "一张照片生成一张工单；同一张照片上有多处隐患的，在同一张工单内逐条列明。"
+            },
+            {
+              "reference": "集团 第六条",
+              "source": "集团",
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条",
+              "evidence": "工单的整改截止时间，取其中最早到期的一条。"
+            }
+          ]
+        }
+      },
+      "audit": {
+        "runtime": {
+          "device": "auto",
+          "attempts": 1,
+          "cpu_fallback": false,
+          "num_ctx": 8192,
+          "num_gpu": -1
+        },
+        "model_output": "{\"decision\": \"正确\", \"issues\": []}",
+        "model_stats": {
+          "load_duration": 2596712739,
+          "prompt_eval_duration": 2740971000,
+          "eval_duration": 551356000,
+          "prompt_eval_count": 2910,
+          "eval_count": 12
+        },
+        "decision": "正确",
+        "issues": []
+      },
+      "stop_reason": "审核正确，直接输出主模型原答案",
+      "elapsed_seconds": 11.764,
+      "case": {
+        "id": "K11",
+        "type": "文档",
+        "question": "一张照片上拍到了两处隐患，要开几张工单？工单的截止时间怎么定？",
+        "reference_answer": "开一张工单，两处隐患在同一张工单内逐条列明；工单的整改截止时间取其中最早到期的一条。",
+        "key_points": [
+          "一张工单",
+          "最早"
+        ],
+        "source": "03-江川建工集团施工现场安全管理补充规定.pdf 第六条"
+      },
+      "comparison": {
+        "passed": true,
+        "matched_key_points": [
+          "一张工单",
+          "最早"
+        ],
+        "missing_key_points": [],
+        "rule": "归一化关键点覆盖",
+        "before_audit": {
+          "passed": true,
+          "matched_key_points": [
+            "一张工单",
+            "最早"
+          ],
+          "missing_key_points": [],
+          "rule": "归一化关键点覆盖"
+        }
+      }
+    }
+  ]
+}

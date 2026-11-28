@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block scripts %}<script src="{{ url_for('static', filename='public.js') }}" defer></script>{% endblock %}
+{% block body %}
+<header class="public-header">
+  <a href="/" class="brand"><span class="brand-mark">{{ icon('camera') }}</span><span>随手拍<small>江川建工 · 现场安全</small></span></a>
+  <a class="officer-link" href="{{ url_for('login_page') }}">{{ icon('shield') }} 安全员工作台</a>
+</header>
+<main class="public-main">
+  <section class="public-intro">
+    <span class="eyebrow"><span class="tiny-line"></span> 看见隐患，及时反馈</span>
+    <h1>现场安全，<br>从你的一次<span>随手拍</span>开始。</h1>
+    <p class="intro-copy">拍下需要关注的地方，交给我们跟进。<br>也可以直接提问，查询现场安全规定。</p>
+    <div class="safety-illustration" aria-hidden="true">
+      <div class="illustration-grid"></div><div class="scan-ring ring-one"></div><div class="scan-ring ring-two"></div>
+      <div class="illustration-center">{{ icon('shield') }}<span>让隐患止于发现</span><small>SAFETY STARTS WITH YOU</small></div>
+      <span class="illustration-tag tag-photo">{{ icon('camera') }} 现场记录</span><span class="illustration-tag tag-check">{{ icon('check') }} 审核跟进</span>
+      <div class="illustration-corner corner-a"></div><div class="illustration-corner corner-b"></div>
+    </div>
+    <div class="public-principles"><span>{{ icon('image') }} 拍照上报</span><i></i><span>{{ icon('shield') }} 专人确认</span><i></i><span>{{ icon('check') }} 跟踪整改</span></div>
+  </section>
+  <section class="submit-panel" aria-label="提交反馈或咨询">
+    <div id="submission-content">
+      <div class="mode-tabs" role="tablist" aria-label="提交方式">
+        <button id="report-tab" type="button" role="tab" aria-selected="true" aria-controls="submit-form" class="mode-tab active" data-mode="report">{{ icon('camera') }} 隐患上报</button>
+        <button id="question-tab" type="button" role="tab" aria-selected="false" aria-controls="submit-form" class="mode-tab" data-mode="question">{{ icon('chat') }} 规范问答</button>
+      </div>
+      <form id="submit-form" class="public-form">
+        <div class="form-heading"><h2 id="form-title">记录您看到的现场</h2><p id="form-subtitle">一张照片，让安全问题被及时看见。</p></div>
+        <div id="photo-area">
+          <label class="field-label">现场照片 <span class="field-hint">支持 JPG、PNG、WebP，最大 12 MB</span></label>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="选择照片，也可拖拽照片到此处">
+            <div id="drop-placeholder"><span class="upload-symbol">{{ icon('image') }}</span><strong>点击上传或将照片拖到这里</strong><span>尽量拍清位置与现场细节</span></div>
+            <div class="photo-preview" id="photo-preview" hidden><img id="preview-image" alt="待上传的现场照片"><button type="button" id="remove-photo" class="remove-photo" aria-label="移除照片">{{ icon('x') }}</button><span id="photo-name"></span></div>
+          </div>
+          <input type="file" id="gallery-input" accept="image/jpeg,image/png,image/webp" hidden>
+          <input type="file" id="camera-input" accept="image/*" capture="environment" hidden>
+          <div class="photo-actions"><button type="button" id="open-camera" class="button secondary">{{ icon('camera') }} 拍摄照片</button><button type="button" id="open-gallery" class="button secondary">{{ icon('image') }} 从相册选择</button></div>
+        </div>
+        <div class="description-field"><label class="field-label" for="description"><span id="description-label">补充说明</span><span class="optional" id="optional-label">选填</span></label><textarea id="description" name="description" maxlength="4000" rows="4" placeholder="例如：3 号楼东侧，材料堆放占用了通道……"></textarea><div class="field-bottom"><span id="description-help">仅提交文字时，将作为规范问题为您解答。</span><span id="character-count">0 / 4000</span></div></div>
+        <div id="question-suggestions" class="question-suggestions" hidden><span>试着问问</span><button type="button" data-question="工人未戴安全帽，属于什么等级？多久整改？">未戴安全帽如何整改？</button><button type="button" data-question="建筑垃圾在现场最多能存放多久？">建筑垃圾多久清运？</button></div>
+        <p id="public-error" class="form-error" role="alert" hidden></p>
+        <button type="submit" id="submit-button" class="button primary submit-button">{{ icon('upload') }} <span>提交反馈</span></button>
+        <p class="submit-note">{{ icon('lock') }} 照片与说明仅用于安全隐患核查和整改。</p>
+      </form>
+    </div>
+    <div id="feedback-success" class="feedback-success" role="status" hidden><span class="success-symbol">{{ icon('check') }}</span><span class="eyebrow">反馈已收到</span><h2>感谢您的反馈，我们将尽快完成审核和整改！</h2><p>安全员将核查现场情况并跟进处理。</p><div class="receipt">反馈编号 <strong id="receipt-number"></strong></div><button class="button primary" type="button" id="report-again">继续上报</button><button class="text-button" type="button" id="ask-after-report">咨询安全规定</button></div>
+    <div id="question-result" class="question-result" hidden aria-live="polite"><div class="result-topline"><span class="result-icon">{{ icon('chat') }}</span><span>规范知识库</span><button type="button" id="new-question" class="text-button">继续提问</button></div><div class="asked-question" id="asked-question"></div><div id="answer-loading" class="answer-loading"><span class="spinner"></span><strong id="answer-progress">正在查询知识库</strong><p>识别与审核 Agent 将依据规定核对答案，请稍候。</p></div><div id="answer-content" hidden><span class="answer-label">答复</span><div id="answer-text" class="answer-text"></div><div id="answer-basis" class="answer-basis"></div></div><p class="form-error" id="answer-error" hidden></p></div>
+  </section>
+</main>
+<footer class="public-footer"><span>江川建工 · 施工现场安全管理</span><span>发现 · 确认 · 整改 · 闭环</span></footer>
+{% endblock %}

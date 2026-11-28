@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}{{ order.number }} · 打印工单{% endblock %}
+{% block body %}
+<div class="print-controls">
+  <a href="/officer/records/{{ record.id }}" class="button secondary">返回工单</a>
+  <button class="button primary" type="button" id="browser-print">{{ icon('printer') }} 打印工单</button>
+  <a href="/api/officer/orders/{{ order.id }}/word" class="button secondary">下载 Word</a>
+</div>
+<main class="print-sheet">
+  <div class="print-brand">江川建工 · 安全管理</div>
+  <h1>{{ order.title }}</h1>
+  <table class="print-meta"><tbody>
+    {% for label, value in [('工单编号',order.number),('状态',order.status),('发现时间',time_label(order.discovered_at)),('下发时间',time_label(order.issued_at)),('整改截止时间',time_label(order.due_at)),('整改责任人',order.responsible ~ ('（' ~ order.responsible_person ~ '）' if order.responsible_person else ''))] %}
+    <tr><th>{{ label }}</th><td>{{ value }}</td></tr>
+    {% endfor %}
+  </tbody></table>
+  {% if order.status == '待确认' %}<p class="print-warning">待确认草稿：须经安全员确认后下发。通知起算项目的截止时间在实际下发时确定。</p>{% endif %}
+  {% if order.requires_manual_review and not order.manually_verified %}<p class="print-warning">待人工确认：请核对照片、隐患及依据后确认。</p>{% endif %}
+  {% if order.stop_work_immediately %}<p class="print-warning">重大隐患：立即停止相关作业。</p>{% endif %}
+  <h2>隐患照片</h2><img class="print-photo" src="/api/officer/records/{{ record.id }}/{{ 'annotated-image' if order.annotated_image else 'image' }}" alt="{{ '隐患红框总览' if order.annotated_image else '隐患照片' }}">
+  {% for hazard in order.hazards %}
+  <section class="print-hazard">
+    <h2>{{ loop.index }}. {{ hazard.code }} · {{ hazard.name }}</h2>
+    {% if (hazard.needs_manual_review or hazard.status == '待人工确认') and not order.manually_verified %}<p><strong>核实状态：</strong>待人工确认</p>{% endif %}
+    <p><strong>位置：</strong>{{ hazard.location }}</p><p><strong>现状：</strong>{{ hazard.evidence }}</p><p><strong>等级：</strong>{{ hazard.level }}隐患</p>
+    <p><strong>依据：</strong>{% for b in hazard.basis %}{{ b.file }} {{ b.clause }}{% if not loop.last %}；{% endif %}{% endfor %}</p>
+    <p><strong>整改要求：</strong>{{ hazard.remediation }}</p>
+    <p><strong>期限：</strong>自{{ hazard.deadline_start }}起 {{ hazard.deadline_hours }} 小时内；本条截止时间：{{ time_label(hazard.due_at) }}</p>
+    {% if hazard.annotated_image %}<figure class="print-annotation"><img class="print-photo" src="/api/officer/orders/{{ order.id }}/hazards/{{ loop.index0 }}/image" alt="隐患 {{ loop.index }} 红框位置图"><figcaption>隐患 {{ loop.index }} · {{ hazard.code }} 红框位置图</figcaption></figure>{% endif %}
+  </section>
+  {% endfor %}
+  {% if order.notes %}<h2>安全员备注</h2><p>{{ order.notes }}</p>{% endif %}
+  {% if order.completion_note %}
+  <h2>整改记录</h2><p>{{ order.completion_note }}</p><p>提交复核时间：{{ time_label(order.completed_at) }}</p>
+  <img class="print-photo" src="/api/officer/orders/{{ order.id }}/after-image" alt="整改后照片">
+  {% endif %}
+  {% if order.review_note %}<h2>安全员复核</h2><p>{{ order.review_note }}</p><p>复核时间：{{ time_label(order.reviewed_at) }}</p>{% endif %}
+  <div class="print-signatures"><p>安全员签字：________________　整改责任人签字：________________</p><p>复核结果：__________________　复核日期：______________________</p></div>
+  <footer>{{ order.number }} · {{ timezone_name }}</footer>
+</main>
+{% endblock %}

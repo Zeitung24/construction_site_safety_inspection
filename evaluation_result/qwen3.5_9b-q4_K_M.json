@@ -1,0 +1,5871 @@
+{
+  "summary": [
+    "整图隐患编码集合完全一致 7/20。全部计分字段一致 6/20。推理失败 0 张。",
+    "隐患查准率（整张照片无多报） 27.8%（5/18）",
+    "隐患查全率（整张照片覆盖全部标注） 77.8%（14/18）",
+    "隐患检测  命中 14 条 | 多报 14 条 | 漏检 4 条",
+    "  按隐患条目汇总查准率  50.0%",
+    "  按隐患条目汇总查全率  77.8%",
+    "  按隐患条目汇总F1  60.9%",
+    "各隐患类型统计（每张照片的同一编码计一次）",
+    "  P01 未戴安全帽 | TP 2 FP 0 FN 1 | 查准率 100.0% | 查全率 66.7% | 等级判对 100.0%（2/2）",
+    "  P02 未穿反光背心 | TP 4 FP 0 FN 0 | 查准率 100.0% | 查全率 100.0% | 等级判对 75.0%（3/4）",
+    "  P03 高处作业未系安全带 | TP 0 FP 0 FN 0 | 查准率 无样本 | 查全率 无样本 | 等级判对 无样本（0/0）",
+    "  M01 材料乱堆 | TP 3 FP 6 FN 0 | 查准率 33.3% | 查全率 100.0% | 等级判对 100.0%（3/3）",
+    "  M02 堆料区无防护棚 | TP 0 FP 0 FN 3 | 查准率 无样本 | 查全率 0.0% | 等级判对 无样本（0/0）",
+    "  C01 建筑垃圾未清运 | TP 2 FP 5 FN 0 | 查准率 28.6% | 查全率 100.0% | 等级判对 100.0%（2/2）",
+    "  C02 场容不整洁 | TP 3 FP 3 FN 0 | 查准率 50.0% | 查全率 100.0% | 等级判对 100.0%（3/3）",
+    "  S01 临边无防护 | TP 0 FP 0 FN 0 | 查准率 无样本 | 查全率 无样本 | 等级判对 无样本（0/0）",
+    "  E01 电线私拉乱接 | TP 0 FP 0 FN 0 | 查准率 无样本 | 查全率 无样本 | 等级判对 无样本（0/0）",
+    "  F01 动火作业无灭火器 | TP 0 FP 0 FN 0 | 查准率 无样本 | 查全率 无样本 | 等级判对 无样本（0/0）",
+    "等级判对比例（命中类型后） 92.9%（13/14）",
+    "等级判对比例（漏检计错） 72.2%（13/18）",
+    "各字段准确率",
+    "  隐患编码（整图集合）  35.0%（7/20）",
+    "  隐患类型（按标注条目）  77.8%（14/18）",
+    "  各条等级  72.2%（13/18）",
+    "  各条期限  72.2%（13/18）",
+    "  各条依据  72.2%（13/18）",
+    "  是否从重（命中编码后）  92.9%（13/14）",
+    "  工单截止  55.0%（11/20）",
+    "  工单责任人  80.0%（16/20）",
+    "  从重判定明细  应从重判对 1/2 | 应未从重判对 12/12 | 含漏检 13/18（按全部标注条目）",
+    "无隐患照片误报率 0.0%（0/2；无隐患照片共 2 张，失败或未决未报出 0 张）。",
+    "性能统计  模型调用 34 次 | 总耗时 152.85s | 平均每张 7.64s"
+  ],
+  "metrics": {
+    "images": {
+      "total": 20,
+      "failed": 0,
+      "pending_review": 0,
+      "negative": 2,
+      "evaluated_negative": 2,
+      "negative_unscored": 0,
+      "negative_false_alarms": 0,
+      "negative_false_alarm_rate": 0.0
+    },
+    "type_exact_match": {
+      "correct": 7,
+      "total": 20,
+      "rate": 0.35
+    },
+    "all_fields_exact_match": {
+      "correct": 6,
+      "total": 20,
+      "rate": 0.3
+    },
+    "photo_hazard_detection": {
+      "precision": {
+        "correct": 5,
+        "total": 18,
+        "rate": 0.277778
+      },
+      "recall": {
+        "correct": 14,
+        "total": 18,
+        "rate": 0.777778
+      }
+    },
+    "hazard_type": {
+      "micro": {
+        "tp": 14,
+        "fp": 14,
+        "fn": 4,
+        "precision": 0.5,
+        "recall": 0.777778,
+        "f1": 0.608696
+      },
+      "per_type": {
+        "P01": {
+          "name": "未戴安全帽",
+          "tp": 2,
+          "fp": 0,
+          "fn": 1,
+          "precision": 1.0,
+          "recall": 0.666667,
+          "f1": 0.8,
+          "level_accuracy": {
+            "matched_types": {
+              "correct": 2,
+              "total": 2,
+              "rate": 1.0
+            },
+            "all_labeled_hazards": {
+              "correct": 2,
+              "total": 3,
+              "rate": 0.666667
+            }
+          }
+        },
+        "P02": {
+          "name": "未穿反光背心",
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "level_accuracy": {
+            "matched_types": {
+              "correct": 3,
+              "total": 4,
+              "rate": 0.75
+            },
+            "all_labeled_hazards": {
+              "correct": 3,
+              "total": 4,
+              "rate": 0.75
+            }
+          }
+        },
+        "P03": {
+          "name": "高处作业未系安全带",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "level_accuracy": {
+            "matched_types": {
+              "correct": 0,
+              "total": 0,
+              "rate": null
+            },
+            "all_labeled_hazards": {
+              "correct": 0,
+              "total": 0,
+              "rate": null
+            }
+          }
+        },
+        "M01": {
+          "name": "材料乱堆",
+          "tp": 3,
+          "fp": 6,
+          "fn": 0,
+          "precision": 0.333333,
+          "recall": 1.0,
+          "f1": 0.5,
+          "level_accuracy": {
+            "matched_types": {
+              "correct": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "all_labeled_hazards": {
+              "correct": 3,
+              "total": 3,
+              "rate": 1.0
+            }
+          }
+        },
+        "M02": {
+          "name": "堆料区无防护棚",
+          "tp": 0,
+          "fp": 0,
+          "fn": 3,
+          "precision": null,
+          "recall": 0.0,
+          "f1": 0.0,
+          "level_accuracy": {
+            "matched_types": {
+              "correct": 0,
+              "total": 0,
+              "rate": null
+            },
+            "all_labeled_hazards": {
+              "correct": 0,
+              "total": 3,
+              "rate": 0.0
+            }
+          }
+        },
+        "C01": {
+          "name": "建筑垃圾未清运",
+          "tp": 2,
+          "fp": 5,
+          "fn": 0,
+          "precision": 0.285714,
+          "recall": 1.0,
+          "f1": 0.444444,
+          "level_accuracy": {
+            "matched_types": {
+              "correct": 2,
+              "total": 2,
+              "rate": 1.0
+            },
+            "all_labeled_hazards": {
+              "correct": 2,
+              "total": 2,
+              "rate": 1.0
+            }
+          }
+        },
+        "C02": {
+          "name": "场容不整洁",
+          "tp": 3,
+          "fp": 3,
+          "fn": 0,
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1": 0.666667,
+          "level_accuracy": {
+            "matched_types": {
+              "correct": 3,
+              "total": 3,
+              "rate": 1.0
+            },
+            "all_labeled_hazards": {
+              "correct": 3,
+              "total": 3,
+              "rate": 1.0
+            }
+          }
+        },
+        "S01": {
+          "name": "临边无防护",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "level_accuracy": {
+            "matched_types": {
+              "correct": 0,
+              "total": 0,
+              "rate": null
+            },
+            "all_labeled_hazards": {
+              "correct": 0,
+              "total": 0,
+              "rate": null
+            }
+          }
+        },
+        "E01": {
+          "name": "电线私拉乱接",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "level_accuracy": {
+            "matched_types": {
+              "correct": 0,
+              "total": 0,
+              "rate": null
+            },
+            "all_labeled_hazards": {
+              "correct": 0,
+              "total": 0,
+              "rate": null
+            }
+          }
+        },
+        "F01": {
+          "name": "动火作业无灭火器",
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null,
+          "level_accuracy": {
+            "matched_types": {
+              "correct": 0,
+              "total": 0,
+              "rate": null
+            },
+            "all_labeled_hazards": {
+              "correct": 0,
+              "total": 0,
+              "rate": null
+            }
+          }
+        }
+      }
+    },
+    "hazard_fields": {
+      "name": {
+        "matched_types": {
+          "correct": 14,
+          "total": 14,
+          "rate": 1.0
+        },
+        "all_labeled_hazards": {
+          "correct": 14,
+          "total": 18,
+          "rate": 0.777778
+        }
+      },
+      "level": {
+        "matched_types": {
+          "correct": 13,
+          "total": 14,
+          "rate": 0.928571
+        },
+        "all_labeled_hazards": {
+          "correct": 13,
+          "total": 18,
+          "rate": 0.722222
+        }
+      },
+      "deadline_hours": {
+        "matched_types": {
+          "correct": 13,
+          "total": 14,
+          "rate": 0.928571
+        },
+        "all_labeled_hazards": {
+          "correct": 13,
+          "total": 18,
+          "rate": 0.722222
+        }
+      },
+      "basis": {
+        "matched_types": {
+          "correct": 13,
+          "total": 14,
+          "rate": 0.928571
+        },
+        "all_labeled_hazards": {
+          "correct": 13,
+          "total": 18,
+          "rate": 0.722222
+        }
+      },
+      "aggravated": {
+        "matched_types": {
+          "correct": 13,
+          "total": 14,
+          "rate": 0.928571
+        },
+        "all_labeled_hazards": {
+          "correct": 13,
+          "total": 18,
+          "rate": 0.722222
+        },
+        "by_expected": {
+          "aggravated": {
+            "matched_types": {
+              "correct": 1,
+              "total": 2,
+              "rate": 0.5
+            },
+            "all_labeled_hazards": {
+              "correct": 1,
+              "total": 2,
+              "rate": 0.5
+            }
+          },
+          "not_aggravated": {
+            "matched_types": {
+              "correct": 12,
+              "total": 12,
+              "rate": 1.0
+            },
+            "all_labeled_hazards": {
+              "correct": 12,
+              "total": 16,
+              "rate": 0.75
+            }
+          }
+        }
+      }
+    },
+    "photo_fields": {
+      "work_order_deadline_hours": {
+        "correct": 11,
+        "total": 20,
+        "rate": 0.55
+      },
+      "responsible": {
+        "correct": 16,
+        "total": 20,
+        "rate": 0.8
+      }
+    },
+    "performance": {
+      "model_calls": 34,
+      "wall_seconds": 152.847,
+      "mean_seconds_per_image": 7.637
+    },
+    "field_accuracy": {
+      "隐患编码": {
+        "correct": 7,
+        "total": 20,
+        "rate": 0.35
+      },
+      "隐患类型": {
+        "correct": 14,
+        "total": 18,
+        "rate": 0.777778
+      },
+      "各条等级": {
+        "correct": 13,
+        "total": 18,
+        "rate": 0.722222
+      },
+      "各条期限": {
+        "correct": 13,
+        "total": 18,
+        "rate": 0.722222
+      },
+      "各条依据": {
+        "correct": 13,
+        "total": 18,
+        "rate": 0.722222
+      },
+      "是否从重": {
+        "correct": 13,
+        "total": 14,
+        "rate": 0.928571
+      },
+      "工单截止": {
+        "correct": 11,
+        "total": 20,
+        "rate": 0.55
+      },
+      "工单责任人": {
+        "correct": 16,
+        "total": 20,
+        "rate": 0.8
+      }
+    }
+  },
+  "status": "scored",
+  "model": "qwen3.5:9b-q4_K_M",
+  "audit_model": null,
+  "ollama": {
+    "version": "0.40.18",
+    "model_info": {
+      "name": "qwen3.5:9b-q4_K_M",
+      "model": "qwen3.5:9b-q4_K_M",
+      "modified_at": "2026-11-27T21:21:22.075796874+01:00",
+      "size": 6550825550,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "details": {
+        "parent_model": "model.gguf",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 4096,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ]
+    }
+  },
+  "inference": {
+    "mode": "direct",
+    "think": false,
+    "options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 1536
+    },
+    "recognition_options": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 8192,
+      "num_predict": 4096
+    },
+    "image_count": 20,
+    "max_findings": 10,
+    "localization": false,
+    "audit_enabled": false,
+    "main_runtime": {
+      "device": "auto",
+      "cpu_fallback": true,
+      "cpu_timeout": 900
+    },
+    "audit_runtime": null,
+    "model_residency": "one_at_a_time"
+  },
+  "scoring": {
+    "unit": "每张照片的每种隐患编码计一次，同编码的多处隐患合并",
+    "photo_hazard_precision": "有报出隐患且所报编码均在标注中的照片数 / 所有报出隐患的照片数",
+    "photo_hazard_recall": "报出的编码包含全部标注编码的有隐患照片数 / 全部有隐患标注照片数",
+    "negative_false_alarm_rate": "无隐患照片中报出已确认隐患的张数 / 可评分的无隐患照片张数；失败及未决且无确认条目的照片单列",
+    "level_accuracy": "分别统计命中编码后的等级正确率，以及全部标注隐患中类型和等级同时正确的比例（漏检计错）"
+  },
+  "knowledge_sources": {
+    "市规": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+    "分级": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+    "集团": "03-江川建工集团施工现场安全管理补充规定.pdf"
+  },
+  "results": [
+    {
+      "image": "IMG_5716ea44.jpg",
+      "model_calls": 2,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "画面中部地面",
+            "evidence": "地面上散落着碎砖、泥土和白色包装袋等建筑垃圾，未集中清运",
+            "conditions": [
+              "道路施工"
+            ],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [
+          "道路施工"
+        ],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        },
+        "evidence_rejections": [
+          {
+            "code": "P02",
+            "reason": "缺少对应的人物防护证据"
+          }
+        ]
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C01 建筑垃圾未清运：画面中部地面；地面上散落着碎砖、泥土和白色包装袋等建筑垃圾，未集中清运，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 1 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"P02\", \"location\": \"画面左侧穿黄色反光背心的工人\", \"evidence\": \"该工人上身穿着带有反光条的背心，但画面中未看到其佩戴安全帽\", \"status\": \"已发现\", \"conditions\": [\"道路施工\"]}, {\"code\": \"C01\", \"location\": \"画面中部地面\", \"evidence\": \"地面上散落着碎砖、泥土和白色包装袋等建筑垃圾，未集中清运\", \"status\": \"已发现\", \"conditions\": [\"道路施工\"]}]}",
+      "model_stats": {
+        "load_duration": 2739032993,
+        "prompt_eval_duration": 1202120000,
+        "eval_duration": 3174944000,
+        "prompt_eval_count": 1468,
+        "eval_count": 118
+      },
+      "evidence_reviews": [
+        {
+          "code": "P02",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"可见反光衣\",\n  \"aggravation_evidence\": []\n}",
+          "model_stats": {
+            "load_duration": 3115014,
+            "prompt_eval_duration": 668018000,
+            "eval_duration": 692399000,
+            "prompt_eval_count": 754,
+            "eval_count": 26
+          }
+        },
+        {
+          "code": "C01"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "画面中部地面",
+            "evidence": "地面上散落着碎砖、泥土和白色包装袋等建筑垃圾，未集中清运",
+            "conditions": [
+              "道路施工"
+            ],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [
+          "道路施工"
+        ],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 8.561,
+      "label": {
+        "hazards": [
+          {
+            "code": "P01",
+            "name": "未戴安全帽",
+            "level": "较大",
+            "deadline_hours": 48,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.1"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第三条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [
+          "机械作业区"
+        ],
+        "work_order": {
+          "deadline_hours": 48,
+          "responsible": "班组长"
+        },
+        "raw": {
+          "图片": "IMG_5716ea44.jpg",
+          "隐患编码": "P01",
+          "隐患类型": "未戴安全帽",
+          "场景": "机械作业区",
+          "各条等级": "较大",
+          "各条期限": "48 小时内",
+          "各条依据": "市规 2.1；集团 第二条、第三条；分级 表 1",
+          "工单截止": "发现后 48 小时",
+          "工单责任人": "班组长"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [
+          "P01"
+        ],
+        "extra_codes": [
+          "C01"
+        ],
+        "hazard_fields": {},
+        "photo_fields": {
+          "work_order_deadline_hours": false,
+          "responsible": false
+        }
+      }
+    },
+    {
+      "image": "IMG_6beea78f.jpg",
+      "model_calls": 1,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "C02",
+            "status": "已发现",
+            "location": "照片中央及右侧的混凝土地面区域",
+            "evidence": "地面有大面积泥泞、车辙印和散落的泥土，整体脏乱，未做到工完场清",
+            "conditions": [],
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "清理积水和散落物料，恢复道路畅通并清洁作业面。"
+          },
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "照片左侧靠近建筑柱子的区域",
+            "evidence": "模板等建筑材料堆放在脚手架旁，未见分类码放整齐或设置标识牌",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C02 场容不整洁：照片中央及右侧的混凝土地面区域；地面有大面积泥泞、车辙印和散落的泥土，整体脏乱，未做到工完场清，判定为一般隐患。"
+        },
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "M01 材料乱堆：照片左侧靠近建筑柱子的区域；模板等建筑材料堆放在脚手架旁，未见分类码放整齐或设置标识牌，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 2 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"C02\", \"location\": \"照片中央及右侧的混凝土地面区域\", \"evidence\": \"地面有大面积泥泞、车辙印和散落的泥土，整体脏乱，未做到工完场清\", \"status\": \"已发现\", \"conditions\": []}, {\"code\": \"M01\", \"location\": \"照片左侧靠近建筑柱子的区域\", \"evidence\": \"模板等建筑材料堆放在脚手架旁，未见分类码放整齐或设置标识牌\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 8273903,
+        "prompt_eval_duration": 2239895000,
+        "eval_duration": 3333781000,
+        "prompt_eval_count": 2504,
+        "eval_count": 124
+      },
+      "evidence_reviews": [
+        {
+          "code": "C02"
+        },
+        {
+          "code": "M01"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "C02",
+            "status": "已发现",
+            "location": "照片中央及右侧的混凝土地面区域",
+            "evidence": "地面有大面积泥泞、车辙印和散落的泥土，整体脏乱，未做到工完场清",
+            "conditions": [],
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "清理积水和散落物料，恢复道路畅通并清洁作业面。"
+          },
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "照片左侧靠近建筑柱子的区域",
+            "evidence": "模板等建筑材料堆放在脚手架旁，未见分类码放整齐或设置标识牌",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 5.677,
+      "label": {
+        "hazards": [
+          {
+            "code": "C02",
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "responsible": "项目负责人"
+        },
+        "raw": {
+          "图片": "IMG_6beea78f.jpg",
+          "隐患编码": "C02",
+          "隐患类型": "场容不整洁",
+          "场景": "无",
+          "各条等级": "一般",
+          "各条期限": "3 日内",
+          "各条依据": "市规 4.1、4.2；分级 表 2、表 1",
+          "工单截止": "发现后 72 小时",
+          "工单责任人": "项目负责人"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [],
+        "extra_codes": [
+          "M01"
+        ],
+        "hazard_fields": {
+          "C02": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": true,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_772dea34.jpg",
+      "model_calls": 4,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "P02",
+            "status": "已发现",
+            "location": "画面右侧站立的男子（戴黄色安全帽、穿深色外套）",
+            "evidence": "该人员上身穿着深色夹克，胸前和背部均无可见的反光条或反光背心。",
+            "conditions": [
+              "机械作业区"
+            ],
+            "name": "未穿反光背心",
+            "level": "较大",
+            "deadline_hours": 48,
+            "aggravating_conditions": [
+              "机械作业区"
+            ],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2从重情形"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "为涉事人员配发反光背心，确认正确穿着后再进入作业区。"
+          },
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "画面前景地面",
+            "evidence": "散落的绿色编织袋、白色塑料瓶、砖块等杂物堆积在作业面边缘，未集中清运。",
+            "conditions": [
+              "道路施工"
+            ],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [
+          "机械作业区",
+          "道路施工"
+        ],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        },
+        "evidence_rejections": [
+          {
+            "code": "P02",
+            "reason": "缺少对应的人物防护证据"
+          },
+          {
+            "code": "P02",
+            "reason": "缺少对应的人物防护证据"
+          }
+        ]
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "P02 未穿反光背心：画面右侧站立的男子（戴黄色安全帽、穿深色外套）；该人员上身穿着深色夹克，胸前和背部均无可见的反光条或反光背心。，判定为较大隐患。"
+        },
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C01 建筑垃圾未清运：画面前景地面；散落的绿色编织袋、白色塑料瓶、砖块等杂物堆积在作业面边缘，未集中清运。，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 2 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"P02\", \"location\": \"画面右侧站立的男子（戴黄色安全帽、穿深色外套）\", \"evidence\": \"该人员上身穿着深色夹克，胸前和背部均无可见的反光条或反光背心。\", \"status\": \"已发现\", \"conditions\": [\"机械作业区\"]}, {\"code\": \"P02\", \"location\": \"画面中间蹲着的人员（戴黄色安全帽）\", \"evidence\": \"该人员上身穿着迷彩花纹上衣，胸前和背部均无可见的反光条或反光背心。\", \"status\": \"已发现\", \"conditions\": [\"机械作业区\"]}, {\"code\": \"P02\", \"location\": \"画面中间偏左站立的人员（戴黄色安全帽）\", \"evidence\": \"该人员上身穿着橙色马甲，但胸前和背部均无可见的反光条或反光背心。\", \"status\": \"已发现\", \"conditions\": [\"机械作业区\"]}, {\"code\": \"C01\", \"location\": \"画面前景地面\", \"evidence\": \"散落的绿色编织袋、白色塑料瓶、砖块等杂物堆积在作业面边缘，未集中清运。\", \"status\": \"已发现\", \"conditions\": [\"道路施工\"]}]}",
+      "model_stats": {
+        "load_duration": 9779993,
+        "prompt_eval_duration": 2773165000,
+        "eval_duration": 7287771000,
+        "prompt_eval_count": 2874,
+        "eval_count": 269
+      },
+      "evidence_reviews": [
+        {
+          "code": "P02",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"上身清晰且仅穿无反光条普通衣物\",\n  \"aggravation_evidence\": [\n    {\n      \"condition\": \"机械作业区\",\n      \"marker\": \"机械正在作业且人员在其作业范围内或附近\",\n      \"details\": \"画面左侧有一台黄色挖掘机（XCMG品牌）正在进行挖掘作业，其铲斗位于地面，周围有工人使用工具进行辅助作业。该男子站在挖掘机作业区域的右侧边缘，处于机械可能回转或作业的范围内，存在被机械碰撞的风险。\"\n    }\n  ]\n}",
+          "model_stats": {
+            "load_duration": 9529736,
+            "prompt_eval_duration": 2334368000,
+            "eval_duration": 3646352000,
+            "prompt_eval_count": 2172,
+            "eval_count": 132
+          }
+        },
+        {
+          "code": "P02",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"可见反光衣\",\n  \"aggravation_evidence\": [\n    {\n      \"condition\": \"机械作业区\",\n      \"marker\": \"机械正在作业且人员在其作业范围内或附近\",\n      \"details\": \"画面左侧有一台黄色挖掘机（XCMG品牌）正在进行挖掘作业，其铲斗位于地面。蹲着的人员位于挖掘机右侧不远处，处于机械可能覆盖的作业区域附近。\"\n    }\n  ]\n}",
+          "model_stats": {
+            "load_duration": 7625391,
+            "prompt_eval_duration": 2362656000,
+            "eval_duration": 3054179000,
+            "prompt_eval_count": 2168,
+            "eval_count": 109
+          }
+        },
+        {
+          "code": "P02",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"可见反光衣\",\n  \"aggravation_evidence\": [\n    {\n      \"condition\": \"机械作业区\",\n      \"marker\": \"机械正在作业且人员在其作业范围内或附近\",\n      \"details\": \"画面左侧有一台黄色挖掘机（XCMG品牌）正在进行土方作业，其铲斗位于地面。中间偏左站立的人员（戴黄色安全帽）正手持铁锹在挖掘机作业区域附近进行人工平整工作，处于机械潜在作业半径内。\"\n    }\n  ]\n}",
+          "model_stats": {
+            "load_duration": 9015842,
+            "prompt_eval_duration": 2360778000,
+            "eval_duration": 3509607000,
+            "prompt_eval_count": 2169,
+            "eval_count": 124
+          }
+        },
+        {
+          "code": "C01"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "P02",
+            "status": "已发现",
+            "location": "画面右侧站立的男子（戴黄色安全帽、穿深色外套）",
+            "evidence": "该人员上身穿着深色夹克，胸前和背部均无可见的反光条或反光背心。",
+            "conditions": [
+              "机械作业区"
+            ],
+            "name": "未穿反光背心",
+            "level": "较大",
+            "deadline_hours": 48,
+            "aggravating_conditions": [
+              "机械作业区"
+            ],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2从重情形"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "为涉事人员配发反光背心，确认正确穿着后再进入作业区。"
+          },
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "画面前景地面",
+            "evidence": "散落的绿色编织袋、白色塑料瓶、砖块等杂物堆积在作业面边缘，未集中清运。",
+            "conditions": [
+              "道路施工"
+            ],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [
+          "机械作业区",
+          "道路施工"
+        ],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 27.679,
+      "label": {
+        "hazards": [
+          {
+            "code": "P02",
+            "name": "未穿反光背心",
+            "level": "较大",
+            "deadline_hours": 48,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2 从重情形"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [
+          "机械作业区"
+        ],
+        "work_order": {
+          "deadline_hours": 48,
+          "responsible": "班组长"
+        },
+        "raw": {
+          "图片": "IMG_772dea34.jpg",
+          "隐患编码": "P02",
+          "隐患类型": "未穿反光背心",
+          "场景": "机械作业区",
+          "各条等级": "较大",
+          "各条期限": "48 小时内",
+          "各条依据": "市规 2.2；分级 表 2 从重情形、表 1",
+          "工单截止": "发现后 48 小时",
+          "工单责任人": "班组长"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [],
+        "extra_codes": [
+          "C01"
+        ],
+        "hazard_fields": {
+          "P02": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": false,
+          "responsible": false
+        }
+      }
+    },
+    {
+      "image": "IMG_7c3e9bd5.jpg",
+      "model_calls": 3,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "P01",
+            "status": "已发现",
+            "location": "画面中央背对镜头的工人头部",
+            "evidence": "该工人头顶可见头发，未佩戴安全帽",
+            "conditions": [],
+            "name": "未戴安全帽",
+            "level": "较大",
+            "deadline_hours": 48,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.1"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第三条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "配齐帽壳、帽衬完好的安全帽，并将帽带系紧在下颏处。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 48,
+          "stop_work_immediately": false,
+          "responsible": "班组长",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        },
+        "evidence_rejections": [
+          {
+            "code": "P02",
+            "reason": "缺少对应的人物防护证据"
+          }
+        ]
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "P01 未戴安全帽：画面中央背对镜头的工人头部；该工人头顶可见头发，未佩戴安全帽，判定为较大隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 1 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"P01\", \"location\": \"画面中央背对镜头的工人头部\", \"evidence\": \"该工人头顶可见头发，未佩戴安全帽\", \"status\": \"已发现\", \"conditions\": []}, {\"code\": \"P02\", \"location\": \"画面中央背对镜头的工人上身\", \"evidence\": \"该工人穿着灰色长袖上衣和深色裤子，身上没有穿反光背心\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 5210742,
+        "prompt_eval_duration": 2103080000,
+        "eval_duration": 2909943000,
+        "prompt_eval_count": 2374,
+        "eval_count": 108
+      },
+      "evidence_reviews": [
+        {
+          "code": "P01",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"头部清晰且未佩戴安全帽\"\n}",
+          "model_stats": {
+            "load_duration": 3851237,
+            "prompt_eval_duration": 1615227000,
+            "eval_duration": 489525000,
+            "prompt_eval_count": 1556,
+            "eval_count": 19
+          }
+        },
+        {
+          "code": "P02",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"可见反光衣\"\n}",
+          "model_stats": {
+            "load_duration": 5025579,
+            "prompt_eval_duration": 1619389000,
+            "eval_duration": 407090000,
+            "prompt_eval_count": 1567,
+            "eval_count": 16
+          }
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "P01",
+            "status": "已发现",
+            "location": "画面中央背对镜头的工人头部",
+            "evidence": "该工人头顶可见头发，未佩戴安全帽",
+            "conditions": [],
+            "name": "未戴安全帽",
+            "level": "较大",
+            "deadline_hours": 48,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.1"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第三条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "配齐帽壳、帽衬完好的安全帽，并将帽带系紧在下颏处。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 48,
+          "stop_work_immediately": false,
+          "responsible": "班组长",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 9.359,
+      "label": {
+        "hazards": [
+          {
+            "code": "P01",
+            "name": "未戴安全帽",
+            "level": "较大",
+            "deadline_hours": 48,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.1"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第三条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 48,
+          "responsible": "班组长"
+        },
+        "raw": {
+          "图片": "IMG_7c3e9bd5.jpg",
+          "隐患编码": "P01",
+          "隐患类型": "未戴安全帽",
+          "场景": "无",
+          "各条等级": "较大",
+          "各条期限": "48 小时内",
+          "各条依据": "市规 2.1；集团 第二条、第三条；分级 表 1",
+          "工单截止": "发现后 48 小时",
+          "工单责任人": "班组长"
+        }
+      },
+      "comparison": {
+        "type_exact": true,
+        "all_fields_exact": true,
+        "missing_codes": [],
+        "extra_codes": [],
+        "hazard_fields": {
+          "P01": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": true,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_7fb25a59.jpg",
+      "model_calls": 1,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "C02",
+            "status": "已发现",
+            "location": "混凝土地面道路区域",
+            "evidence": "地面大面积泥泞、散落泥土和碎石，存在积水痕迹，整体脏乱",
+            "conditions": [],
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "清理积水和散落物料，恢复道路畅通并清洁作业面。"
+          },
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "画面右侧材料堆放区",
+            "evidence": "木板类材料未分类码放整齐，且无标识牌",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C02 场容不整洁：混凝土地面道路区域；地面大面积泥泞、散落泥土和碎石，存在积水痕迹，整体脏乱，判定为一般隐患。"
+        },
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "M01 材料乱堆：画面右侧材料堆放区；木板类材料未分类码放整齐，且无标识牌，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 2 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"C02\", \"location\": \"混凝土地面道路区域\", \"evidence\": \"地面大面积泥泞、散落泥土和碎石，存在积水痕迹，整体脏乱\", \"status\": \"已发现\", \"conditions\": []}, {\"code\": \"M01\", \"location\": \"画面右侧材料堆放区\", \"evidence\": \"木板类材料未分类码放整齐，且无标识牌\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 11664608,
+        "prompt_eval_duration": 2269242000,
+        "eval_duration": 2890039000,
+        "prompt_eval_count": 2504,
+        "eval_count": 107
+      },
+      "evidence_reviews": [
+        {
+          "code": "C02"
+        },
+        {
+          "code": "M01"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "C02",
+            "status": "已发现",
+            "location": "混凝土地面道路区域",
+            "evidence": "地面大面积泥泞、散落泥土和碎石，存在积水痕迹，整体脏乱",
+            "conditions": [],
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "清理积水和散落物料，恢复道路畅通并清洁作业面。"
+          },
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "画面右侧材料堆放区",
+            "evidence": "木板类材料未分类码放整齐，且无标识牌",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 5.274,
+      "label": {
+        "hazards": [
+          {
+            "code": "C02",
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "responsible": "项目负责人"
+        },
+        "raw": {
+          "图片": "IMG_7fb25a59.jpg",
+          "隐患编码": "C02",
+          "隐患类型": "场容不整洁",
+          "场景": "无",
+          "各条等级": "一般",
+          "各条期限": "3 日内",
+          "各条依据": "市规 4.1、4.2；分级 表 2、表 1",
+          "工单截止": "发现后 72 小时",
+          "工单责任人": "项目负责人"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [],
+        "extra_codes": [
+          "M01"
+        ],
+        "hazard_fields": {
+          "C02": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": true,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_9dcc9318.jpg",
+      "model_calls": 2,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "P02",
+            "status": "已发现",
+            "location": "画面中央行走的工人",
+            "evidence": "该工人上身穿着灰色工装外套，内搭黑色T恤，胸前和背部均无可见的反光条或反光背心。",
+            "conditions": [],
+            "name": "未穿反光背心",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "为涉事人员配发反光背心，确认正确穿着后再进入作业区。"
+          },
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "画面左下角地面",
+            "evidence": "在脚手架立柱旁、工人脚边的混凝土地面上，散落着碎石块和一个白色的编织袋（疑似垃圾包装物）。",
+            "conditions": [],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "P02 未穿反光背心：画面中央行走的工人；该工人上身穿着灰色工装外套，内搭黑色T恤，胸前和背部均无可见的反光条或反光背心。，判定为一般隐患。"
+        },
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C01 建筑垃圾未清运：画面左下角地面；在脚手架立柱旁、工人脚边的混凝土地面上，散落着碎石块和一个白色的编织袋（疑似垃圾包装物）。，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 2 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"P02\", \"location\": \"画面中央行走的工人\", \"evidence\": \"该工人上身穿着灰色工装外套，内搭黑色T恤，胸前和背部均无可见的反光条或反光背心。\", \"status\": \"已发现\", \"conditions\": []}, {\"code\": \"C01\", \"location\": \"画面左下角地面\", \"evidence\": \"在脚手架立柱旁、工人脚边的混凝土地面上，散落着碎石块和一个白色的编织袋（疑似垃圾包装物）。\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 5034898,
+        "prompt_eval_duration": 2117458000,
+        "eval_duration": 3512674000,
+        "prompt_eval_count": 2374,
+        "eval_count": 129
+      },
+      "evidence_reviews": [
+        {
+          "code": "P02",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"上身清晰且仅穿无反光条普通衣物\"\n}",
+          "model_stats": {
+            "load_duration": 5400620,
+            "prompt_eval_duration": 1621709000,
+            "eval_duration": 597444000,
+            "prompt_eval_count": 1564,
+            "eval_count": 23
+          }
+        },
+        {
+          "code": "C01"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "P02",
+            "status": "已发现",
+            "location": "画面中央行走的工人",
+            "evidence": "该工人上身穿着灰色工装外套，内搭黑色T恤，胸前和背部均无可见的反光条或反光背心。",
+            "conditions": [],
+            "name": "未穿反光背心",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "为涉事人员配发反光背心，确认正确穿着后再进入作业区。"
+          },
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "画面左下角地面",
+            "evidence": "在脚手架立柱旁、工人脚边的混凝土地面上，散落着碎石块和一个白色的编织袋（疑似垃圾包装物）。",
+            "conditions": [],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 7.997,
+      "label": {
+        "hazards": [
+          {
+            "code": "P02",
+            "name": "未穿反光背心",
+            "level": "一般",
+            "deadline_hours": 72,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "responsible": "班组长"
+        },
+        "raw": {
+          "图片": "IMG_9dcc9318.jpg",
+          "隐患编码": "P02",
+          "隐患类型": "未穿反光背心",
+          "场景": "无",
+          "各条等级": "一般",
+          "各条期限": "3 日内",
+          "各条依据": "市规 2.2；分级 表 2、表 1",
+          "工单截止": "发现后 72 小时",
+          "工单责任人": "班组长"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [],
+        "extra_codes": [
+          "C01"
+        ],
+        "hazard_fields": {
+          "P02": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": false,
+          "responsible": false
+        }
+      }
+    },
+    {
+      "image": "IMG_b3052b9a.jpg",
+      "model_calls": 1,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "画面中央及左侧的材料堆放区",
+            "evidence": "钢管、木方、模板等建筑材料未分类码放，而是杂乱地堆放在地面上，且未见标识牌",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "M01 材料乱堆：画面中央及左侧的材料堆放区；钢管、木方、模板等建筑材料未分类码放，而是杂乱地堆放在地面上，且未见标识牌，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 1 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"M01\", \"location\": \"画面中央及左侧的材料堆放区\", \"evidence\": \"钢管、木方、模板等建筑材料未分类码放，而是杂乱地堆放在地面上，且未见标识牌\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 9724327,
+        "prompt_eval_duration": 2266496000,
+        "eval_duration": 1843963000,
+        "prompt_eval_count": 2504,
+        "eval_count": 68
+      },
+      "evidence_reviews": [
+        {
+          "code": "M01"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "画面中央及左侧的材料堆放区",
+            "evidence": "钢管、木方、模板等建筑材料未分类码放，而是杂乱地堆放在地面上，且未见标识牌",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 4.213,
+      "label": {
+        "hazards": [
+          {
+            "code": "M01",
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "responsible": "项目负责人"
+        },
+        "raw": {
+          "图片": "IMG_b3052b9a.jpg",
+          "隐患编码": "M01",
+          "隐患类型": "材料乱堆",
+          "场景": "无",
+          "各条等级": "一般",
+          "各条期限": "3 日内",
+          "各条依据": "市规 3.1、3.2；集团 第五条；分级 表 2、表 1",
+          "工单截止": "发现后 72 小时",
+          "工单责任人": "项目负责人"
+        }
+      },
+      "comparison": {
+        "type_exact": true,
+        "all_fields_exact": true,
+        "missing_codes": [],
+        "extra_codes": [],
+        "hazard_fields": {
+          "M01": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": true,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_be03a081.jpg",
+      "model_calls": 1,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "画面中央及左侧的材料堆放区",
+            "evidence": "钢管、木板、模板等建筑材料未分类码放，而是混杂堆放在地面上，且未见任何标识牌。",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          },
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "画面左侧的混凝土地面",
+            "evidence": "地面散落着金属废料（如弯曲的钢管段）和白色编织袋等建筑垃圾，未集中清运。",
+            "conditions": [],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "M01 材料乱堆：画面中央及左侧的材料堆放区；钢管、木板、模板等建筑材料未分类码放，而是混杂堆放在地面上，且未见任何标识牌。，判定为一般隐患。"
+        },
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C01 建筑垃圾未清运：画面左侧的混凝土地面；地面散落着金属废料（如弯曲的钢管段）和白色编织袋等建筑垃圾，未集中清运。，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 2 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"M01\", \"location\": \"画面中央及左侧的材料堆放区\", \"evidence\": \"钢管、木板、模板等建筑材料未分类码放，而是混杂堆放在地面上，且未见任何标识牌。\", \"status\": \"已发现\", \"conditions\": []}, {\"code\": \"C01\", \"location\": \"画面左侧的混凝土地面\", \"evidence\": \"地面散落着金属废料（如弯曲的钢管段）和白色编织袋等建筑垃圾，未集中清运。\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 7724271,
+        "prompt_eval_duration": 2120649000,
+        "eval_duration": 3470184000,
+        "prompt_eval_count": 2374,
+        "eval_count": 128
+      },
+      "evidence_reviews": [
+        {
+          "code": "M01"
+        },
+        {
+          "code": "C01"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "画面中央及左侧的材料堆放区",
+            "evidence": "钢管、木板、模板等建筑材料未分类码放，而是混杂堆放在地面上，且未见任何标识牌。",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          },
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "画面左侧的混凝土地面",
+            "evidence": "地面散落着金属废料（如弯曲的钢管段）和白色编织袋等建筑垃圾，未集中清运。",
+            "conditions": [],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 5.69,
+      "label": {
+        "hazards": [
+          {
+            "code": "M01",
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "responsible": "项目负责人"
+        },
+        "raw": {
+          "图片": "IMG_be03a081.jpg",
+          "隐患编码": "M01",
+          "隐患类型": "材料乱堆",
+          "场景": "无",
+          "各条等级": "一般",
+          "各条期限": "3 日内",
+          "各条依据": "市规 3.1、3.2；集团 第五条；分级 表 2、表 1",
+          "工单截止": "发现后 72 小时",
+          "工单责任人": "项目负责人"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [],
+        "extra_codes": [
+          "C01"
+        ],
+        "hazard_fields": {
+          "M01": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": false,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_c2ca6d78.jpg",
+      "model_calls": 3,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "P02",
+            "status": "已发现",
+            "location": "左侧戴白色安全帽人员；中间戴红色安全帽人员",
+            "evidence": "上身穿着浅灰色连帽外套，胸前和背部均无可见的反光条或反光背心；上身穿着白色T恤，胸前和背部均无可见的反光条或反光背心",
+            "conditions": [],
+            "name": "未穿反光背心",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "为涉事人员配发反光背心，确认正确穿着后再进入作业区。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "班组长",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        },
+        "evidence_rejections": [
+          {
+            "code": "P02",
+            "conditions": [
+              "道路施工"
+            ],
+            "reason": "从重证据不足"
+          },
+          {
+            "code": "P02",
+            "conditions": [
+              "道路施工"
+            ],
+            "reason": "从重证据不足"
+          }
+        ]
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "P02 未穿反光背心：左侧戴白色安全帽人员；上身穿着浅灰色连帽外套，胸前和背部均无可见的反光条或反光背心，判定为一般隐患。"
+        },
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "P02 未穿反光背心：中间戴红色安全帽人员；上身穿着白色T恤，胸前和背部均无可见的反光条或反光背心，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 1 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"P02\", \"location\": \"左侧戴白色安全帽人员\", \"evidence\": \"上身穿着浅灰色连帽外套，胸前和背部均无可见的反光条或反光背心\", \"status\": \"已发现\", \"conditions\": [\"道路施工\"]}, {\"code\": \"P02\", \"location\": \"中间戴红色安全帽人员\", \"evidence\": \"上身穿着白色T恤，胸前和背部均无可见的反光条或反光背心\", \"status\": \"已发现\", \"conditions\": [\"道路施工\"]}]}",
+      "model_stats": {
+        "load_duration": 2915646,
+        "prompt_eval_duration": 1214166000,
+        "eval_duration": 3281198000,
+        "prompt_eval_count": 1506,
+        "eval_count": 121
+      },
+      "evidence_reviews": [
+        {
+          "code": "P02",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"上身清晰且仅穿无反光条普通衣物\",\n  \"aggravation_evidence\": []\n}",
+          "model_stats": {
+            "load_duration": 2855291,
+            "prompt_eval_duration": 750867000,
+            "eval_duration": 889301000,
+            "prompt_eval_count": 789,
+            "eval_count": 33
+          }
+        },
+        {
+          "code": "P02",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"上身清晰且仅穿无反光条普通衣物\",\n  \"aggravation_evidence\": []\n}",
+          "model_stats": {
+            "load_duration": 3009079,
+            "prompt_eval_duration": 758763000,
+            "eval_duration": 885233000,
+            "prompt_eval_count": 789,
+            "eval_count": 33
+          }
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "P02",
+            "status": "已发现",
+            "location": "左侧戴白色安全帽人员；中间戴红色安全帽人员",
+            "evidence": "上身穿着浅灰色连帽外套，胸前和背部均无可见的反光条或反光背心；上身穿着白色T恤，胸前和背部均无可见的反光条或反光背心",
+            "conditions": [],
+            "name": "未穿反光背心",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "为涉事人员配发反光背心，确认正确穿着后再进入作业区。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "班组长",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 7.958,
+      "label": {
+        "hazards": [
+          {
+            "code": "P02",
+            "name": "未穿反光背心",
+            "level": "较大",
+            "deadline_hours": 48,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2 从重情形"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [
+          "机械作业区",
+          "道路施工"
+        ],
+        "work_order": {
+          "deadline_hours": 48,
+          "responsible": "班组长"
+        },
+        "raw": {
+          "图片": "IMG_c2ca6d78.jpg",
+          "隐患编码": "P02",
+          "隐患类型": "未穿反光背心",
+          "场景": "机械作业区；道路施工",
+          "各条等级": "较大",
+          "各条期限": "48 小时内",
+          "各条依据": "市规 2.2；分级 表 2 从重情形、表 1",
+          "工单截止": "发现后 48 小时",
+          "工单责任人": "班组长"
+        }
+      },
+      "comparison": {
+        "type_exact": true,
+        "all_fields_exact": false,
+        "missing_codes": [],
+        "extra_codes": [],
+        "hazard_fields": {
+          "P02": {
+            "name": true,
+            "level": false,
+            "deadline_hours": false,
+            "basis": false,
+            "aggravated": false
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": false,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_c8c2e143.jpg",
+      "model_calls": 1,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "照片左侧前景区域",
+            "evidence": "大量碎木板、塑料布、包装物等建筑垃圾散乱堆积在混凝土地面上，未清运至指定存放点。",
+            "conditions": [],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          },
+          {
+            "code": "C02",
+            "status": "已发现",
+            "location": "照片中央及右侧道路区域",
+            "evidence": "作业道路表面有明显积水（多处水坑）、泥泞痕迹，且散落有少量碎屑物料，整体场容不整洁。",
+            "conditions": [],
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "清理积水和散落物料，恢复道路畅通并清洁作业面。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C01 建筑垃圾未清运：照片左侧前景区域；大量碎木板、塑料布、包装物等建筑垃圾散乱堆积在混凝土地面上，未清运至指定存放点。，判定为一般隐患。"
+        },
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C02 场容不整洁：照片中央及右侧道路区域；作业道路表面有明显积水（多处水坑）、泥泞痕迹，且散落有少量碎屑物料，整体场容不整洁。，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 2 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"C01\", \"location\": \"照片左侧前景区域\", \"evidence\": \"大量碎木板、塑料布、包装物等建筑垃圾散乱堆积在混凝土地面上，未清运至指定存放点。\", \"status\": \"已发现\", \"conditions\": []}, {\"code\": \"C02\", \"location\": \"照片中央及右侧道路区域\", \"evidence\": \"作业道路表面有明显积水（多处水坑）、泥泞痕迹，且散落有少量碎屑物料，整体场容不整洁。\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 6285008,
+        "prompt_eval_duration": 2127818000,
+        "eval_duration": 3565088000,
+        "prompt_eval_count": 2374,
+        "eval_count": 131
+      },
+      "evidence_reviews": [
+        {
+          "code": "C01"
+        },
+        {
+          "code": "C02"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "照片左侧前景区域",
+            "evidence": "大量碎木板、塑料布、包装物等建筑垃圾散乱堆积在混凝土地面上，未清运至指定存放点。",
+            "conditions": [],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          },
+          {
+            "code": "C02",
+            "status": "已发现",
+            "location": "照片中央及右侧道路区域",
+            "evidence": "作业道路表面有明显积水（多处水坑）、泥泞痕迹，且散落有少量碎屑物料，整体场容不整洁。",
+            "conditions": [],
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "清理积水和散落物料，恢复道路畅通并清洁作业面。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 5.777,
+      "label": {
+        "hazards": [
+          {
+            "code": "C01",
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 24,
+          "responsible": "项目负责人"
+        },
+        "raw": {
+          "图片": "IMG_c8c2e143.jpg",
+          "隐患编码": "C01",
+          "隐患类型": "建筑垃圾未清运",
+          "场景": "无",
+          "各条等级": "一般",
+          "各条期限": "24 小时内",
+          "各条依据": "市规 4.3；集团 第二条、第四条；分级 表 2",
+          "工单截止": "发现后 24 小时",
+          "工单责任人": "项目负责人"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [],
+        "extra_codes": [
+          "C02"
+        ],
+        "hazard_fields": {
+          "C01": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": true,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_cd7070f9.jpg",
+      "model_calls": 1,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "照片中央及右侧的材料堆放区",
+            "evidence": "大量灰色砖块、钢管、模板等材料堆放在露天场地，未见分类标识牌或分区标识，且部分材料（如钢管与木板）混放。",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          },
+          {
+            "code": "C02",
+            "status": "已发现",
+            "location": "照片中央及右侧的材料堆放区周边地面",
+            "evidence": "混凝土地面存在明显污渍、水渍痕迹，局部区域有散落物料或杂物，整体场容不整洁。",
+            "conditions": [],
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "清理积水和散落物料，恢复道路畅通并清洁作业面。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "M01 材料乱堆：照片中央及右侧的材料堆放区；大量灰色砖块、钢管、模板等材料堆放在露天场地，未见分类标识牌或分区标识，且部分材料（如钢管与木板）混放。，判定为一般隐患。"
+        },
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C02 场容不整洁：照片中央及右侧的材料堆放区周边地面；混凝土地面存在明显污渍、水渍痕迹，局部区域有散落物料或杂物，整体场容不整洁。，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 2 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"M01\", \"location\": \"照片中央及右侧的材料堆放区\", \"evidence\": \"大量灰色砖块、钢管、模板等材料堆放在露天场地，未见分类标识牌或分区标识，且部分材料（如钢管与木板）混放。\", \"status\": \"已发现\", \"conditions\": []}, {\"code\": \"C02\", \"location\": \"照片中央及右侧的材料堆放区周边地面\", \"evidence\": \"混凝土地面存在明显污渍、水渍痕迹，局部区域有散落物料或杂物，整体场容不整洁。\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 6515562,
+        "prompt_eval_duration": 2121643000,
+        "eval_duration": 3887633000,
+        "prompt_eval_count": 2374,
+        "eval_count": 143
+      },
+      "evidence_reviews": [
+        {
+          "code": "M01"
+        },
+        {
+          "code": "C02"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "照片中央及右侧的材料堆放区",
+            "evidence": "大量灰色砖块、钢管、模板等材料堆放在露天场地，未见分类标识牌或分区标识，且部分材料（如钢管与木板）混放。",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          },
+          {
+            "code": "C02",
+            "status": "已发现",
+            "location": "照片中央及右侧的材料堆放区周边地面",
+            "evidence": "混凝土地面存在明显污渍、水渍痕迹，局部区域有散落物料或杂物，整体场容不整洁。",
+            "conditions": [],
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "清理积水和散落物料，恢复道路畅通并清洁作业面。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 6.1,
+      "label": {
+        "hazards": [
+          {
+            "code": "M02",
+            "name": "堆料区无防护棚",
+            "level": "较大",
+            "deadline_hours": 48,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.3"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 48,
+          "responsible": "项目负责人"
+        },
+        "raw": {
+          "图片": "IMG_cd7070f9.jpg",
+          "隐患编码": "M02",
+          "隐患类型": "堆料区无防护棚",
+          "场景": "无",
+          "各条等级": "较大",
+          "各条期限": "48 小时内",
+          "各条依据": "市规 3.3；分级 表 2、表 1",
+          "工单截止": "发现后 48 小时",
+          "工单责任人": "项目负责人"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [
+          "M02"
+        ],
+        "extra_codes": [
+          "C02",
+          "M01"
+        ],
+        "hazard_fields": {},
+        "photo_fields": {
+          "work_order_deadline_hours": false,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_d9ac75d8.jpg",
+      "model_calls": 1,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "照片左侧及中部地面",
+            "evidence": "地面上散落着碎砖、石块等建筑垃圾，未集中清运",
+            "conditions": [],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          },
+          {
+            "code": "C02",
+            "status": "已发现",
+            "location": "整个作业区域",
+            "evidence": "道路泥泞、有泥土痕迹和散落物料，整体脏乱",
+            "conditions": [],
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "清理积水和散落物料，恢复道路畅通并清洁作业面。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C01 建筑垃圾未清运：照片左侧及中部地面；地面上散落着碎砖、石块等建筑垃圾，未集中清运，判定为一般隐患。"
+        },
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C02 场容不整洁：整个作业区域；道路泥泞、有泥土痕迹和散落物料，整体脏乱，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 2 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"C01\", \"location\": \"照片左侧及中部地面\", \"evidence\": \"地面上散落着碎砖、石块等建筑垃圾，未集中清运\", \"status\": \"已发现\", \"conditions\": []}, {\"code\": \"C02\", \"location\": \"整个作业区域\", \"evidence\": \"道路泥泞、有泥土痕迹和散落物料，整体脏乱\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 10412612,
+        "prompt_eval_duration": 2286839000,
+        "eval_duration": 2765310000,
+        "prompt_eval_count": 2504,
+        "eval_count": 102
+      },
+      "evidence_reviews": [
+        {
+          "code": "C01"
+        },
+        {
+          "code": "C02"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "照片左侧及中部地面",
+            "evidence": "地面上散落着碎砖、石块等建筑垃圾，未集中清运",
+            "conditions": [],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          },
+          {
+            "code": "C02",
+            "status": "已发现",
+            "location": "整个作业区域",
+            "evidence": "道路泥泞、有泥土痕迹和散落物料，整体脏乱",
+            "conditions": [],
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "清理积水和散落物料，恢复道路畅通并清洁作业面。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 5.164,
+      "label": {
+        "hazards": [
+          {
+            "code": "C02",
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "responsible": "项目负责人"
+        },
+        "raw": {
+          "图片": "IMG_d9ac75d8.jpg",
+          "隐患编码": "C02",
+          "隐患类型": "场容不整洁",
+          "场景": "无",
+          "各条等级": "一般",
+          "各条期限": "3 日内",
+          "各条依据": "市规 4.1、4.2；分级 表 2、表 1",
+          "工单截止": "发现后 72 小时",
+          "工单责任人": "项目负责人"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [],
+        "extra_codes": [
+          "C01"
+        ],
+        "hazard_fields": {
+          "C02": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": false,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_e4816766.jpg",
+      "model_calls": 2,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "P02",
+            "status": "已发现",
+            "location": "画面中央行走的工人",
+            "evidence": "该工人身穿蓝色工装，上身未穿任何带反光条的反光背心或反光衣",
+            "conditions": [],
+            "name": "未穿反光背心",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "为涉事人员配发反光背心，确认正确穿着后再进入作业区。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "班组长",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "P02 未穿反光背心：画面中央行走的工人；该工人身穿蓝色工装，上身未穿任何带反光条的反光背心或反光衣，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 1 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"P02\", \"location\": \"画面中央行走的工人\", \"evidence\": \"该工人身穿蓝色工装，上身未穿任何带反光条的反光背心或反光衣\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 5102428,
+        "prompt_eval_duration": 2124989999,
+        "eval_duration": 1650720000,
+        "prompt_eval_count": 2374,
+        "eval_count": 61
+      },
+      "evidence_reviews": [
+        {
+          "code": "P02",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"上身清晰且仅穿无反光条普通衣物\"\n}",
+          "model_stats": {
+            "load_duration": 5262256,
+            "prompt_eval_duration": 1626411000,
+            "eval_duration": 602512000,
+            "prompt_eval_count": 1564,
+            "eval_count": 23
+          }
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "P02",
+            "status": "已发现",
+            "location": "画面中央行走的工人",
+            "evidence": "该工人身穿蓝色工装，上身未穿任何带反光条的反光背心或反光衣",
+            "conditions": [],
+            "name": "未穿反光背心",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "为涉事人员配发反光背心，确认正确穿着后再进入作业区。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "班组长",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 6.159,
+      "label": {
+        "hazards": [
+          {
+            "code": "P02",
+            "name": "未穿反光背心",
+            "level": "一般",
+            "deadline_hours": 72,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "responsible": "班组长"
+        },
+        "raw": {
+          "图片": "IMG_e4816766.jpg",
+          "隐患编码": "P02",
+          "隐患类型": "未穿反光背心",
+          "场景": "无",
+          "各条等级": "一般",
+          "各条期限": "3 日内",
+          "各条依据": "市规 2.2；分级 表 2、表 1",
+          "工单截止": "发现后 72 小时",
+          "工单责任人": "班组长"
+        }
+      },
+      "comparison": {
+        "type_exact": true,
+        "all_fields_exact": true,
+        "missing_codes": [],
+        "extra_codes": [],
+        "hazard_fields": {
+          "P02": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": true,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_e6147428.jpg",
+      "model_calls": 2,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "P01",
+            "status": "已发现",
+            "location": "画面中央行走的工人",
+            "evidence": "该工人头部佩戴安全帽，但帽带未系在下颏处（可见帽带松垂在颈部），存在脱落风险。",
+            "conditions": [],
+            "name": "未戴安全帽",
+            "level": "较大",
+            "deadline_hours": 48,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.1"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第三条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "配齐帽壳、帽衬完好的安全帽，并将帽带系紧在下颏处。"
+          },
+          {
+            "code": "C02",
+            "status": "已发现",
+            "location": "施工道路及作业面",
+            "evidence": "地面为混凝土路面，表面有散落的泥土、灰尘和零碎杂物，整体环境脏乱，未达到工完场清的标准。",
+            "conditions": [],
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "清理积水和散落物料，恢复道路畅通并清洁作业面。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 48,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "P01 未戴安全帽：画面中央行走的工人；该工人头部佩戴安全帽，但帽带未系在下颏处（可见帽带松垂在颈部），存在脱落风险。，判定为较大隐患。"
+        },
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C02 场容不整洁：施工道路及作业面；地面为混凝土路面，表面有散落的泥土、灰尘和零碎杂物，整体环境脏乱，未达到工完场清的标准。，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 2 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"P01\", \"location\": \"画面中央行走的工人\", \"evidence\": \"该工人头部佩戴安全帽，但帽带未系在下颏处（可见帽带松垂在颈部），存在脱落风险。\", \"status\": \"已发现\", \"conditions\": []}, {\"code\": \"C02\", \"location\": \"施工道路及作业面\", \"evidence\": \"地面为混凝土路面，表面有散落的泥土、灰尘和零碎杂物，整体环境脏乱，未达到工完场清的标准。\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 6072755,
+        "prompt_eval_duration": 2120167000,
+        "eval_duration": 3672283000,
+        "prompt_eval_count": 2374,
+        "eval_count": 135
+      },
+      "evidence_reviews": [
+        {
+          "code": "P01",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"头部清晰且未佩戴安全帽\"\n}",
+          "model_stats": {
+            "load_duration": 6106714,
+            "prompt_eval_duration": 1622943000,
+            "eval_duration": 508356000,
+            "prompt_eval_count": 1553,
+            "eval_count": 19
+          }
+        },
+        {
+          "code": "C02"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "P01",
+            "status": "已发现",
+            "location": "画面中央行走的工人",
+            "evidence": "该工人头部佩戴安全帽，但帽带未系在下颏处（可见帽带松垂在颈部），存在脱落风险。",
+            "conditions": [],
+            "name": "未戴安全帽",
+            "level": "较大",
+            "deadline_hours": 48,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.1"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第三条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "配齐帽壳、帽衬完好的安全帽，并将帽带系紧在下颏处。"
+          },
+          {
+            "code": "C02",
+            "status": "已发现",
+            "location": "施工道路及作业面",
+            "evidence": "地面为混凝土路面，表面有散落的泥土、灰尘和零碎杂物，整体环境脏乱，未达到工完场清的标准。",
+            "conditions": [],
+            "name": "场容不整洁",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "清理积水和散落物料，恢复道路畅通并清洁作业面。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 48,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 8.072,
+      "label": {
+        "hazards": [
+          {
+            "code": "P01",
+            "name": "未戴安全帽",
+            "level": "较大",
+            "deadline_hours": 48,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "2.1"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第三条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 48,
+          "responsible": "班组长"
+        },
+        "raw": {
+          "图片": "IMG_e6147428.jpg",
+          "隐患编码": "P01",
+          "隐患类型": "未戴安全帽",
+          "场景": "无",
+          "各条等级": "较大",
+          "各条期限": "48 小时内",
+          "各条依据": "市规 2.1；集团 第二条、第三条；分级 表 1",
+          "工单截止": "发现后 48 小时",
+          "工单责任人": "班组长"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [],
+        "extra_codes": [
+          "C02"
+        ],
+        "hazard_fields": {
+          "P01": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": true,
+          "responsible": false
+        }
+      }
+    },
+    {
+      "image": "IMG_ec87938c.jpg",
+      "model_calls": 1,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "照片左侧及中部区域",
+            "evidence": "模板、钢管、木方等材料未分类码放整齐，存在混放现象，且未见标识牌",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "M01 材料乱堆：照片左侧及中部区域；模板、钢管、木方等材料未分类码放整齐，存在混放现象，且未见标识牌，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 1 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"M01\", \"location\": \"照片左侧及中部区域\", \"evidence\": \"模板、钢管、木方等材料未分类码放整齐，存在混放现象，且未见标识牌\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 8109385,
+        "prompt_eval_duration": 2280890000,
+        "eval_duration": 1744180000,
+        "prompt_eval_count": 2504,
+        "eval_count": 64
+      },
+      "evidence_reviews": [
+        {
+          "code": "M01"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "照片左侧及中部区域",
+            "evidence": "模板、钢管、木方等材料未分类码放整齐，存在混放现象，且未见标识牌",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 4.142,
+      "label": {
+        "hazards": [
+          {
+            "code": "M01",
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "responsible": "项目负责人"
+        },
+        "raw": {
+          "图片": "IMG_ec87938c.jpg",
+          "隐患编码": "M01",
+          "隐患类型": "材料乱堆",
+          "场景": "无",
+          "各条等级": "一般",
+          "各条期限": "3 日内",
+          "各条依据": "市规 3.1、3.2；集团 第五条；分级 表 2、表 1",
+          "工单截止": "发现后 72 小时",
+          "工单责任人": "项目负责人"
+        }
+      },
+      "comparison": {
+        "type_exact": true,
+        "all_fields_exact": true,
+        "missing_codes": [],
+        "extra_codes": [],
+        "hazard_fields": {
+          "M01": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": true,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_ee7493a0.jpg",
+      "model_calls": 1,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "在建楼体旁的材料堆放区",
+            "evidence": "大量灰色砌块整齐码放在托盘上，但未见分类标识牌或混放情况（如钢筋、模板等），符合材料乱堆的判定要点中‘没有标识牌’的情况。；灰色砌块整齐码放在托盘上，但未见分类标识牌或混放情况（如钢筋、模板等），符合材料乱堆的判定要点中‘没有标识牌’的情况。",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "M01 材料乱堆：在建楼体旁的材料堆放区；大量灰色砌块整齐码放在托盘上，但未见分类标识牌或混放情况（如钢筋、模板等），符合材料乱堆的判定要点中‘没有标识牌’的情况。，判定为一般隐患。"
+        },
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "M01 材料乱堆：在建楼体旁的材料堆放区；灰色砌块整齐码放在托盘上，但未见分类标识牌或混放情况（如钢筋、模板等），符合材料乱堆的判定要点中‘没有标识牌’的情况。，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 1 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"M01\", \"location\": \"在建楼体旁的材料堆放区\", \"evidence\": \"大量灰色砌块整齐码放在托盘上，但未见分类标识牌或混放情况（如钢筋、模板等），符合材料乱堆的判定要点中‘没有标识牌’的情况。\", \"status\": \"已发现\", \"conditions\": []}, {\"code\": \"M01\", \"location\": \"在建楼体旁的材料堆放区\", \"evidence\": \"灰色砌块整齐码放在托盘上，但未见分类标识牌或混放情况（如钢筋、模板等），符合材料乱堆的判定要点中‘没有标识牌’的情况。\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 6597821,
+        "prompt_eval_duration": 2409120000,
+        "eval_duration": 4794162000,
+        "prompt_eval_count": 2504,
+        "eval_count": 163
+      },
+      "evidence_reviews": [
+        {
+          "code": "M01"
+        },
+        {
+          "code": "M01"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "在建楼体旁的材料堆放区",
+            "evidence": "大量灰色砌块整齐码放在托盘上，但未见分类标识牌或混放情况（如钢筋、模板等），符合材料乱堆的判定要点中‘没有标识牌’的情况。；灰色砌块整齐码放在托盘上，但未见分类标识牌或混放情况（如钢筋、模板等），符合材料乱堆的判定要点中‘没有标识牌’的情况。",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 7.306,
+      "label": {
+        "hazards": [
+          {
+            "code": "M02",
+            "name": "堆料区无防护棚",
+            "level": "较大",
+            "deadline_hours": 48,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.3"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 48,
+          "responsible": "项目负责人"
+        },
+        "raw": {
+          "图片": "IMG_ee7493a0.jpg",
+          "隐患编码": "M02",
+          "隐患类型": "堆料区无防护棚",
+          "场景": "无",
+          "各条等级": "较大",
+          "各条期限": "48 小时内",
+          "各条依据": "市规 3.3；分级 表 2、表 1",
+          "工单截止": "发现后 48 小时",
+          "工单责任人": "项目负责人"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [
+          "M02"
+        ],
+        "extra_codes": [
+          "M01"
+        ],
+        "hazard_fields": {},
+        "photo_fields": {
+          "work_order_deadline_hours": false,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_f6c5e147.jpg",
+      "model_calls": 1,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "照片左侧及中部区域",
+            "evidence": "钢筋、木板、塑料布、包装袋等建筑材料和废料混杂堆放，未分类码放整齐",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          },
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "照片左侧及中部地面",
+            "evidence": "碎砖、废料、包装物等建筑垃圾散落在作业面和地面上，未集中清运",
+            "conditions": [],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "M01 材料乱堆：照片左侧及中部区域；钢筋、木板、塑料布、包装袋等建筑材料和废料混杂堆放，未分类码放整齐，判定为一般隐患。"
+        },
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "C01 建筑垃圾未清运：照片左侧及中部地面；碎砖、废料、包装物等建筑垃圾散落在作业面和地面上，未集中清运，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 2 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"M01\", \"location\": \"照片左侧及中部区域\", \"evidence\": \"钢筋、木板、塑料布、包装袋等建筑材料和废料混杂堆放，未分类码放整齐\", \"status\": \"已发现\", \"conditions\": []}, {\"code\": \"C01\", \"location\": \"照片左侧及中部地面\", \"evidence\": \"碎砖、废料、包装物等建筑垃圾散落在作业面和地面上，未集中清运\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 7196916,
+        "prompt_eval_duration": 2170018000,
+        "eval_duration": 3204310000,
+        "prompt_eval_count": 2374,
+        "eval_count": 116
+      },
+      "evidence_reviews": [
+        {
+          "code": "M01"
+        },
+        {
+          "code": "C01"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "照片左侧及中部区域",
+            "evidence": "钢筋、木板、塑料布、包装袋等建筑材料和废料混杂堆放，未分类码放整齐",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          },
+          {
+            "code": "C01",
+            "status": "已发现",
+            "location": "照片左侧及中部地面",
+            "evidence": "碎砖、废料、包装物等建筑垃圾散落在作业面和地面上，未集中清运",
+            "conditions": [],
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "aggravating_conditions": [],
+            "deadline_start": "发现隐患",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              }
+            ],
+            "remediation": "清扫散落垃圾，分类收集至指定点并在24小时内清运。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 24,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 5.487,
+      "label": {
+        "hazards": [
+          {
+            "code": "C01",
+            "name": "建筑垃圾未清运",
+            "level": "一般",
+            "deadline_hours": 24,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "4.3"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第二条"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第四条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 24,
+          "responsible": "项目负责人"
+        },
+        "raw": {
+          "图片": "IMG_f6c5e147.jpg",
+          "隐患编码": "C01",
+          "隐患类型": "建筑垃圾未清运",
+          "场景": "无",
+          "各条等级": "一般",
+          "各条期限": "24 小时内",
+          "各条依据": "市规 4.3；集团 第二条、第四条；分级 表 2",
+          "工单截止": "发现后 24 小时",
+          "工单责任人": "项目负责人"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [],
+        "extra_codes": [
+          "M01"
+        ],
+        "hazard_fields": {
+          "C01": {
+            "name": true,
+            "level": true,
+            "deadline_hours": true,
+            "basis": true,
+            "aggravated": true
+          }
+        },
+        "photo_fields": {
+          "work_order_deadline_hours": true,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "IMG_fac34b5b.jpg",
+      "model_calls": 1,
+      "prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "材料堆放区",
+            "evidence": "现场可见大量预制板、砌块等材料分类码放整齐，未见乱堆混放现象；未发现标识牌缺失或材料混放情况。",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "M01 材料乱堆：材料堆放区；现场可见大量预制板、砌块等材料分类码放整齐，未见乱堆混放现象；未发现标识牌缺失或材料混放情况。，判定为一般隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "确认 1 类隐患，已生成待确认工单。",
+          "decision": "发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"M01\", \"location\": \"材料堆放区\", \"evidence\": \"现场可见大量预制板、砌块等材料分类码放整齐，未见乱堆混放现象；未发现标识牌缺失或材料混放情况。\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 7416092,
+        "prompt_eval_duration": 2278258000,
+        "eval_duration": 2020376000,
+        "prompt_eval_count": 2504,
+        "eval_count": 71
+      },
+      "evidence_reviews": [
+        {
+          "code": "M01"
+        }
+      ],
+      "initial_prediction": {
+        "status": "发现隐患",
+        "hazards": [
+          {
+            "code": "M01",
+            "status": "已发现",
+            "location": "材料堆放区",
+            "evidence": "现场可见大量预制板、砌块等材料分类码放整齐，未见乱堆混放现象；未发现标识牌缺失或材料混放情况。",
+            "conditions": [],
+            "name": "材料乱堆",
+            "level": "一般",
+            "deadline_hours": 72,
+            "aggravating_conditions": [],
+            "deadline_start": "整改通知下发",
+            "stop_work_immediately": false,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.1"
+              },
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.2"
+              },
+              {
+                "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+                "clause": "第五条"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表1"
+              }
+            ],
+            "remediation": "按指定区域分类、稳固码放，标明材料名称、规格和进场日期。钢筋、模板等堆高不超过1.5米，清出被占用的消防或安全通道。"
+          }
+        ],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 72,
+          "stop_work_immediately": false,
+          "responsible": "项目负责人",
+          "status": "待确认",
+          "basis": [
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第六条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第七条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第八条"
+            },
+            {
+              "file": "03-江川建工集团施工现场安全管理补充规定.pdf",
+              "clause": "第九条"
+            }
+          ]
+        }
+      },
+      "elapsed_seconds": 4.424,
+      "label": {
+        "hazards": [
+          {
+            "code": "M02",
+            "name": "堆料区无防护棚",
+            "level": "较大",
+            "deadline_hours": 48,
+            "basis": [
+              {
+                "file": "01-江川市建设工程施工现场安全文明施工管理规定.md",
+                "clause": "3.3"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 2"
+              },
+              {
+                "file": "02-江川市建设工程施工现场安全隐患分级与整改期限规定.docx",
+                "clause": "表 1"
+              }
+            ]
+          }
+        ],
+        "scenes": [],
+        "work_order": {
+          "deadline_hours": 48,
+          "responsible": "项目负责人"
+        },
+        "raw": {
+          "图片": "IMG_fac34b5b.jpg",
+          "隐患编码": "M02",
+          "隐患类型": "堆料区无防护棚",
+          "场景": "无",
+          "各条等级": "较大",
+          "各条期限": "48 小时内",
+          "各条依据": "市规 3.3；分级 表 2、表 1",
+          "工单截止": "发现后 48 小时",
+          "工单责任人": "项目负责人"
+        }
+      },
+      "comparison": {
+        "type_exact": false,
+        "all_fields_exact": false,
+        "missing_codes": [
+          "M02"
+        ],
+        "extra_codes": [
+          "M01"
+        ],
+        "hazard_fields": {},
+        "photo_fields": {
+          "work_order_deadline_hours": false,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "PPE-close-up.jpg",
+      "model_calls": 2,
+      "prediction": {
+        "status": "未发现隐患",
+        "hazards": [],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": null,
+        "evidence_rejections": [
+          {
+            "code": "P03",
+            "reason": "未确认未佩戴安全带或挂钩未系挂"
+          }
+        ]
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "逐项检查后，未发现具有充分画面证据的隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "未发现隐患，不自动生成整改工单。",
+          "decision": "未发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"P03\", \"location\": \"作业人员全身可见区域\", \"evidence\": \"作业人员站在高处（背景为钢结构屋顶），未系挂安全带\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 4511863,
+        "prompt_eval_duration": 1571481000,
+        "eval_duration": 1453906000,
+        "prompt_eval_count": 1870,
+        "eval_count": 54
+      },
+      "evidence_reviews": [
+        {
+          "code": "P03",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"harness\": \"可见安全带\",\n  \"tie_off\": \"看不清\",\n  \"height_marker\": \"无\",\n  \"height_evidence\": \"\"\n}",
+          "model_stats": {
+            "load_duration": 3566497,
+            "prompt_eval_duration": 1122617000,
+            "eval_duration": 1063512000,
+            "prompt_eval_count": 1156,
+            "eval_count": 40
+          }
+        }
+      ],
+      "initial_prediction": {
+        "status": "未发现隐患",
+        "hazards": [],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": null
+      },
+      "elapsed_seconds": 5.373,
+      "label": {
+        "hazards": [],
+        "scenes": [],
+        "work_order": null,
+        "raw": {
+          "图片": "PPE-close-up.jpg",
+          "隐患编码": "无",
+          "隐患类型": "未发现隐患",
+          "场景": "无",
+          "各条等级": "",
+          "各条期限": "",
+          "各条依据": "",
+          "工单截止": "",
+          "工单责任人": ""
+        }
+      },
+      "comparison": {
+        "type_exact": true,
+        "all_fields_exact": true,
+        "missing_codes": [],
+        "extra_codes": [],
+        "hazard_fields": {},
+        "photo_fields": {
+          "work_order_deadline_hours": true,
+          "responsible": true
+        }
+      }
+    },
+    {
+      "image": "Rebar-installation.jpg",
+      "model_calls": 3,
+      "prediction": {
+        "status": "未发现隐患",
+        "hazards": [],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": null,
+        "evidence_rejections": [
+          {
+            "code": "P02",
+            "reason": "缺少对应的人物防护证据"
+          },
+          {
+            "code": "P01",
+            "reason": "缺少对应的人物防护证据"
+          }
+        ]
+      },
+      "error": null,
+      "agent_trace": [
+        {
+          "role": "main",
+          "title": "识别 Agent · 初步判断",
+          "text": "逐项检查后，未发现具有充分画面证据的隐患。"
+        },
+        {
+          "role": "decision",
+          "title": "最终决定",
+          "text": "未发现隐患，不自动生成整改工单。",
+          "decision": "未发现隐患"
+        }
+      ],
+      "audits": [],
+      "runtime": {
+        "device": "auto",
+        "attempts": 1,
+        "cpu_fallback": false,
+        "num_ctx": 8192,
+        "num_gpu": -1
+      },
+      "model_output": "{\"findings\": [{\"code\": \"P02\", \"location\": \"照片左上角站立人员、中间弯腰作业人员、右侧弯腰作业人员、下方蹲坐人员\", \"evidence\": \"所有可见施工人员均穿着带有反光条的黄色或绿色反光背心，未发现未穿反光背心的情况。\", \"status\": \"已发现\", \"conditions\": []}, {\"code\": \"P01\", \"location\": \"照片左上角站立人员\", \"evidence\": \"该人员佩戴白色安全帽，但帽带未系在下颏处，处于松垂状态。\", \"status\": \"已发现\", \"conditions\": []}]}",
+      "model_stats": {
+        "load_duration": 12115306,
+        "prompt_eval_duration": 2797324000,
+        "eval_duration": 3726706000,
+        "prompt_eval_count": 2874,
+        "eval_count": 136
+      },
+      "evidence_reviews": [
+        {
+          "code": "P02",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"可见反光衣\"\n}",
+          "model_stats": {
+            "load_duration": 12735285,
+            "prompt_eval_duration": 2341007000,
+            "eval_duration": 409610000,
+            "prompt_eval_count": 2077,
+            "eval_count": 16
+          }
+        },
+        {
+          "code": "P01",
+          "runtime": {
+            "device": "auto",
+            "attempts": 1,
+            "cpu_fallback": false,
+            "num_ctx": 8192,
+            "num_gpu": -1
+          },
+          "model_output": "{\n  \"ppe_observation\": \"正确佩戴\"\n}",
+          "model_stats": {
+            "load_duration": 12497817,
+            "prompt_eval_duration": 2322151000,
+            "eval_duration": 426763000,
+            "prompt_eval_count": 2053,
+            "eval_count": 15
+          }
+        }
+      ],
+      "initial_prediction": {
+        "status": "未发现隐患",
+        "hazards": [],
+        "pending_review": [],
+        "scenes": [],
+        "work_order": null
+      },
+      "elapsed_seconds": 12.33,
+      "label": {
+        "hazards": [],
+        "scenes": [],
+        "work_order": null,
+        "raw": {
+          "图片": "Rebar-installation.jpg",
+          "隐患编码": "无",
+          "隐患类型": "未发现隐患",
+          "场景": "无",
+          "各条等级": "",
+          "各条期限": "",
+          "各条依据": "",
+          "工单截止": "",
+          "工单责任人": ""
+        }
+      },
+      "comparison": {
+        "type_exact": true,
+        "all_fields_exact": true,
+        "missing_codes": [],
+        "extra_codes": [],
+        "hazard_fields": {},
+        "photo_fields": {
+          "work_order_deadline_hours": true,
+          "responsible": true
+        }
+      }
+    }
+  ]
+}
