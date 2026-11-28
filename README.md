@@ -2,7 +2,11 @@
 
 用户通过网页拍照、上传施工照片或咨询安全规范。系统识别图片中的多条隐患，经独立审核后生成整改工单；安全员在工作台核查、编辑、确认下发，并完成整改复核。支持隐患红框、Word 导出和打印。
 
+题目要求中的文档、录屏等请前往/docs文件夹中查看。
+
 技术栈：Python 3.10+、Flask、SQLite、HTML/CSS/JavaScript、Pillow、python-docx；通过本机 Ollama 调用大模型。
+
+GitHub链接： https://github.com/Zeitung24/construction_site_safety_inspection.git
 
 ## 主要文件
 
@@ -73,7 +77,7 @@ ollama list
 
 | 角色 | 默认 Ollama 模型 | 职责 |
 | --- | --- | --- |
-| 主 Agent | `qwen3.5:9b-q4_K_M` | 图片识别、知识库问答、争议最终裁决和隐患区域定位。 |
+| 识别Agent（主 Agent） | `qwen3.5:9b-q4_K_M` | 图片识别、知识库问答、争议最终裁决和隐患区域定位。 |
 | 审核 Agent | `haervwe/GLM-4.6V-Flash-9B:latest` | 用独立请求复看原图与规定，审核候选、核查漏检或检查文字答复。 |
 
 网站配置入口为 [app.py](app.py)，通过环境变量覆盖，修改后重启生效：
