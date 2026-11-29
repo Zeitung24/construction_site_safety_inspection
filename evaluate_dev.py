@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 import csv
+from copy import deepcopy
 import json
 from pathlib import Path
 import re
@@ -29,6 +30,7 @@ from hazard_recognizer import (
     DEFAULT_AUDIT_MODEL,
     DEFAULT_MODEL as DEFAULT_MAIN_MODEL,
     OPTIONS,
+    PEOPLE_CODES,
     SCENE_GROUPS,
     Ollama,
     build_prediction,
@@ -41,11 +43,15 @@ from hazard_recognizer import (
     parse_scene_groups,
 )
 from ollama_runtime import OllamaModelSession, add_runtime_arguments, runtime_options
+from person_evidence import (
+    attach_person_evidence, finding_keys, make_person_input, parse_person_evidence, person_findings,
+)
 
 
 ROOT = Path(__file__).resolve().parent
 DEFAULT_DATASET = ROOT / "AI岗位动手题-随手拍隐患识别" / "AI岗位动手题"
 EVALUATION_RESULT_DIR = ROOT / "evaluation_result"
+MAX_SCENE_RECHECKS = 10
 IMAGE_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
 LABEL_FIELDS = {"图片", "隐患编码", "隐患类型", "场景", "各条等级", "各条期限", "各条依据", "工单截止", "工单责任人"}
 HAZARD_FIELDS = ("name", "level", "deadline_hours", "basis", "aggravated")
@@ -131,6 +137,32 @@ def review_finding(finding: dict, ollama: Ollama, image: bytes, row: dict, log: 
     return {**finding, **{key: review.get(key) for key in request[1]["properties"]}}
 
 
+def inspect_person_evidence(ollama, image, row, log, *, required=False, previous=None):
+    prompt, schema = make_person_input(previous)
+    calls_before = row["model_calls"]
+    try:
+        for attempt in range(2):
+            attempt_log = {}
+            log.setdefault("attempts", []).append(attempt_log)
+            try:
+                response = inspect_json(ollama, image, (prompt, schema), row, attempt_log)
+                people = parse_person_evidence(response, required=required, previous=previous)
+                log.update(attempt_log)
+                return people
+            except ValueError as error:
+                attempt_log["validation_error"] = str(error)
+                log.update(attempt_log)
+                if attempt == 1:
+                    raise
+                prompt += (
+                    "\n上次人物证据未通过完整性校验：" + str(error)
+                    + "\n请重新看同一原图，逐人补齐全部三项的实际证据。上次输出仅作定位参考：\n"
+                    + attempt_log.get("model_output", "")
+                )
+    finally:
+        log["model_calls"] = row["model_calls"] - calls_before
+
+
 
 
 def run_audit(
@@ -156,6 +188,20 @@ def run_audit(
         audit["status"] = AGREE
         audit["stop_reason"] = "审核同意，直接输出当前结论"
         return prediction
+
+    if (prediction.get("person_evidence") and verdict.get("counterexample_code") in PEOPLE_CODES
+            and not verdict.get("counterexample_person_id")):
+        refresh = audit["person_evidence_refresh"] = {}
+        calls_before = row["model_calls"]
+        try:
+            people = inspect_person_evidence(ollama, image, row, refresh, required=True, previous=prediction["person_evidence"])
+            prediction = attach_person_evidence(deepcopy(prediction), people)
+        except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+            refresh["error"] = str(error)
+            audit.update(status=NEEDS_HUMAN_REVIEW, stop_reason="审核发现新的人员，但完整人物证据未能补齐，转人工核验")
+            return human_review_prediction()
+        finally:
+            refresh["model_calls"] = row["model_calls"] - calls_before
 
     initial_evidence = {}
     if prediction["hazards"]:
@@ -207,40 +253,47 @@ def predict_one(
         findings = response.get("findings")
         if not isinstance(findings, list) or len(findings) > 10:
             raise ValueError("图片识别必须返回不超过十条隐患的 findings 数组")
+        if any(not isinstance(finding, dict) or finding.get("code") not in permitted for finding in findings):
+            raise ValueError("图片识别返回了不在本轮检查范围内的编码")
+        people = None
+        if (groups and "P" in groups) or any(finding["code"] in PEOPLE_CODES for finding in findings):
+            person_log = result["person_review"] = {}
+            people = inspect_person_evidence(ollama, image_bytes, result, person_log, required=bool(groups and "P" in groups))
+            result["person_evidence"] = deepcopy(people)
+            findings = [finding for finding in findings if finding["code"] not in PEOPLE_CODES] + person_findings(people)
+            trace.append({"role": "main", "title": "识别 Agent · 逐人人员防护检查",
+                          "text": f"已分别记录 {len(people)} 人的安全帽、反光衣、高处作业、安全带及系挂证据。"})
         verified, rejected, verified_evidence = [], [], {}
-        for finding in findings:
-            if not isinstance(finding, dict) or finding.get("code") not in permitted:
-                raise ValueError("图片识别返回了不在本轮检查范围内的编码")
-            log = {}
-            checked = review_finding(finding, ollama, image_bytes, result, log)
-            candidate = build_prediction({"findings": [checked]}, permitted, sources, single_hazard=True)
-            rejected.extend(candidate.get("evidence_rejections", []))
-            result.setdefault("evidence_reviews", []).append({"code": finding["code"], **log})
-            if candidate["hazards"]:
-                verified.append(candidate)
-                verified_evidence[finding["code"]] = log
-        if not verified:
-            verified = [build_prediction({"findings": []}, catalog, sources)]
-        result["initial_prediction"] = build_prediction({
+
+        def verify_candidates(items):
+            candidates = []
+            for finding in items:
+                if not isinstance(finding, dict) or finding.get("code") not in catalog:
+                    raise ValueError("场景复查返回了无效的隐患编码")
+                log = {}
+                if finding.get("person_ids") and people is not None:
+                    log = {"source": "person_review", "person_ids": finding["person_ids"]}
+                    checked = finding
+                else:
+                    checked = review_finding(finding, ollama, image_bytes, result, log)
+                candidate = build_prediction({"findings": [checked]}, catalog, sources, single_hazard=True)
+                rejected.extend(candidate.get("evidence_rejections", []))
+                result.setdefault("evidence_reviews", []).append({"code": finding["code"], **log})
+                if candidate["hazards"]:
+                    candidates.append(attach_person_evidence(candidate, people))
+                    verified_evidence[tuple(sorted(finding_keys(finding)))] = log
+            return candidates
+
+        verified = verify_candidates(findings)
+        result["initial_prediction"] = attach_person_evidence(build_prediction({
             "findings": [hazard for candidate in verified for hazard in candidate["hazards"]],
-        }, catalog, sources)
+        }, catalog, sources), people)
         final_findings, manual = [], False
-        checks = [(item, catalog_text, catalog, False) for item in verified]
-        reported_codes = {hazard["code"] for item in verified for hazard in item["hazards"]}
-        remaining = {code: name for code, name in catalog.items() if code not in reported_codes}
-        if auditor is not None and reported_codes and remaining:
-            remaining_text = "\n".join(
-                line for line in catalog_text.splitlines()
-                if not re.match(r"^\|\s*[A-Z]\d{2}\s*\|", line)
-                or any(re.match(rf"^\|\s*{code}\s*\|", line) for code in remaining)
-            )
-            remaining_text = (
-                "本轮只核查尚未报告的隐患类别是否有明显漏检。"
-                f"已报告的 {'、'.join(sorted(reported_codes))} 不在本轮范围内，不重复提出。\n"
-                + remaining_text
-            )
-            checks.append((build_prediction({"findings": []}, remaining, sources), remaining_text, remaining, True))
-        for initial, check_text, check_catalog, omission_check in checks:
+        seen_keys, deletions, pending_people = set(), [], []
+
+        def run_check(initial, *, omission_check=False, scene_recheck=False):
+            nonlocal manual, people
+            initial = attach_person_evidence(initial, people)
             summary = "；".join(
                 f"{h['code']} {h['name']}：{h['location']}；{h['evidence']}，判定为{h['level']}隐患。"
                 for h in initial["hazards"]
@@ -249,18 +302,20 @@ def predict_one(
                 trace.append({"role": "main", "title": "识别 Agent · 初步判断", "text": summary})
             if auditor is None:
                 final_findings.extend(initial["hazards"])
-                continue
-            code = initial["hazards"][0]["code"] if initial["hazards"] else None
-            audit_row = {"model_calls": 0, "evidence_review": verified_evidence.get(code, {})}
-            final = run_audit(image_bytes, ollama, auditor, initial, check_text, check_catalog, sources, audit_row)
+                return
+            keys = set().union(*(finding_keys(hazard) for hazard in initial["hazards"]))
+            audit_row = {"model_calls": 0, "evidence_review": verified_evidence.get(tuple(sorted(keys)), {})}
+            final = run_audit(image_bytes, ollama, auditor, initial, catalog_text, catalog, sources, audit_row)
             result["model_calls"] += audit_row["model_calls"]
             audit = audit_row["audit"]
-            result["audits"].append({"initial": initial, "audit": audit, "prediction": final, "omission_check": omission_check})
+            audit["scope"] = "omission" if omission_check else "candidate"
+            result["audits"].append({"initial": initial, "audit": audit, "prediction": final,
+                                     "omission_check": omission_check, "scene_recheck": scene_recheck})
             review = audit["rounds"][0]
             verdict = review.get("verdict", {})
             trace.append({"role": "audit", "title": "审核 Agent · 漏检核查" if omission_check else "审核 Agent · 独立复核",
                           "text": verdict.get("reason") or (
-                              f"对照清单检查其余 {len(check_catalog)} 类隐患，未提出明显漏检。"
+                              "对照完整清单及全部人物证据，未提出明确漏检。"
                               if omission_check and verdict.get("decision") == AGREE else audit["stop_reason"]),
                           "decision": verdict.get("decision", "审核未完成")})
             if review.get("error"):
@@ -269,11 +324,125 @@ def predict_one(
             if decision := audit.get("main_final_decision"):
                 trace.append({"role": "main", "title": "识别 Agent · 最终裁决",
                               "text": decision.get("reason", ""), "decision": decision.get("decision", "")})
+            if "person_evidence" in final:
+                people = deepcopy(final["person_evidence"])
+                result["person_evidence"] = deepcopy(people)
+            if not people and any(hazard["code"] in PEOPLE_CODES for hazard in final["hazards"]):
+                # A person can first be found by the auditor outside the routed scene.
+                # Inventory all of that person's checks before submitting any new PPE item.
+                person_log = result["person_review"] = {}
+                try:
+                    people = inspect_person_evidence(ollama, image_bytes, result, person_log, required=True)
+                    result["person_evidence"] = deepcopy(people)
+                    complete_candidates = verify_candidates(person_findings(people))
+                    accepted_codes = {h["code"] for h in final["hazards"] if h["code"] in PEOPLE_CODES}
+                    supported_codes = {h["code"] for candidate in complete_candidates for h in candidate["hazards"]}
+                    if accepted_codes - supported_codes:
+                        manual = True
+                        person_log["unresolved_final_person_codes"] = sorted(accepted_codes - supported_codes)
+                    pending_people.extend(complete_candidates)
+                    final = build_prediction({"findings": [h for h in final["hazards"] if h["code"] not in PEOPLE_CODES]}, catalog, sources)
+                except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+                    manual = True
+                    person_log["error"] = str(error)
+                    final = human_review_prediction()
+            if omission_check:
+                fresh = [hazard for hazard in final["hazards"] if finding_keys(hazard) - seen_keys]
+                if len(fresh) != len(final["hazards"]):
+                    audit["duplicate_omissions_ignored"] = True
+                    final = attach_person_evidence(build_prediction({"findings": fresh}, catalog, sources), people)
             final_findings.extend(final["hazards"])
+            final_keys = set().union(*(finding_keys(hazard) for hazard in final["hazards"]))
+            seen_keys.update(keys | final_keys)
+            if audit.get("status") == ACCEPT_OBJECTION and keys - final_keys:
+                deletions.extend(deepcopy(hazard) for hazard in initial["hazards"] if finding_keys(hazard) - final_keys)
             if final["status"] in (NEEDS_HUMAN_REVIEW, "待人工确认"):
                 manual = True
                 final_findings.extend({**h, "status": "待人工确认"} for h in initial["hazards"])
-        prediction = build_prediction({"findings": final_findings}, catalog, sources)
+
+        for initial in verified:
+            run_check(initial)
+        if not verified:
+            trace.append({"role": "main", "title": "识别 Agent · 初步判断", "text": "未发现具有充分画面证据的隐患。"})
+
+        rechecked_deletions = set()
+
+        def pending_scene_groups():
+            return {hazard["code"][0] for hazard in deletions if finding_keys(hazard) - rechecked_deletions}
+
+        def settle_followups():
+            nonlocal people, manual
+            while pending_people or pending_scene_groups():
+                while pending_people:
+                    candidate = pending_people.pop(0)
+                    if any(finding_keys(hazard) - seen_keys for hazard in candidate["hazards"]):
+                        run_check(candidate)
+                pending_groups = pending_scene_groups()
+                if not pending_groups:
+                    break
+                if len(result.get("scene_rechecks", [])) >= MAX_SCENE_RECHECKS:
+                    manual = True
+                    result["scene_recheck_limit_reached"] = True
+                    rechecked_deletions.update(set().union(*(finding_keys(hazard) for hazard in deletions)))
+                    trace.append({"role": "main", "title": "识别 Agent · 删除后场景复查",
+                                  "text": "场景复查仍反复产生分歧，需人工核验。"})
+                    break
+                group = sorted(pending_groups)[0]
+                deleted = [hazard for hazard in deletions if hazard["code"].startswith(group)]
+                rechecked_deletions.update(set().union(*(finding_keys(hazard) for hazard in deleted)))
+                log = {"scene_group": group, "deleted_hazards": deepcopy(deleted), "model_calls": 0}
+                result.setdefault("scene_rechecks", []).append(log)
+                calls_before = result["model_calls"]
+                try:
+                    if group == "P":
+                        people = inspect_person_evidence(ollama, image_bytes, result, log, required=True, previous=people)
+                        result["person_evidence"] = deepcopy(people)
+                        candidates = person_findings(people)
+                        deleted_keys = set().union(*(finding_keys(hazard) for hazard in deleted))
+                        disputed = [finding for finding in candidates if finding_keys(finding) & deleted_keys]
+                        if disputed:
+                            log["conflicting_deleted_evidence"] = deepcopy(disputed)
+                            manual = True
+                    else:
+                        remaining = {code: name for code, name in catalog.items() if code.startswith(group)}
+                        log["candidate_codes"] = list(remaining)
+                        request_prompt, schema = make_vision_input(catalog_text, (group,), max_findings=10)
+                        schema["properties"]["findings"]["items"]["properties"]["code"]["enum"] = list(remaining)
+                        request_prompt += (
+                            "\n【接受审核异议后的同场景漏检复查】\n已删除条目：" + json.dumps(deleted, ensure_ascii=False)
+                            + "\n检查同场景的候选编码：" + "、".join(remaining)
+                            + "。检查其他编码和同编码的其他位置；不要重新输出已删除的同一对象。"
+                            "同一对象沿用已有位置描述，不能换一种说法重复报告。\n已保留条目："
+                            + json.dumps(final_findings, ensure_ascii=False)
+                        )
+                        response = inspect_json(ollama, image_bytes, (request_prompt, schema), result, log)
+                        candidates = response.get("findings")
+                        if not isinstance(candidates, list) or any(not isinstance(h, dict) or h.get("code") not in remaining for h in candidates):
+                            raise ValueError("删除后复查必须只返回同场景的隐患")
+                    candidates = [finding for finding in candidates if finding_keys(finding) - seen_keys]
+                    for candidate in verify_candidates(candidates):
+                        run_check(candidate, scene_recheck=True)
+                    log["status"] = "completed"
+                    trace.append({"role": "main", "title": "识别 Agent · 删除后场景复查",
+                                  "text": f"已复查{SCENE_GROUPS[group][0]}，检查删除条目之外的其他人物或隐患项目。"})
+                except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
+                    manual = True
+                    log.update(error=str(error), status="failed")
+                    trace.append({"role": "main", "title": "识别 Agent · 删除后场景复查", "text": f"复查未完成，需人工核实：{error}"})
+                finally:
+                    log["model_calls"] = result["model_calls"] - calls_before
+
+        settle_followups()
+
+        if auditor is not None:
+            omission = attach_person_evidence(build_prediction({"findings": []}, catalog, sources), people)
+            context_fields = ("code", "person_ids", "location", "evidence", "status")
+            omission["reported_hazards"] = [{key: deepcopy(h[key]) for key in context_fields if key in h} for h in final_findings]
+            omission["deleted_hazards"] = [{key: deepcopy(h[key]) for key in context_fields if key in h} for h in deletions]
+            run_check(omission, omission_check=True)
+            settle_followups()
+
+        prediction = attach_person_evidence(build_prediction({"findings": final_findings}, catalog, sources), people)
         if manual:
             prediction.update(requires_manual_review=True, status="待人工确认")
         if rejected:
@@ -653,8 +822,17 @@ def print_comparison(index: int, total: int, result: dict, sources: dict) -> Non
     for log in result.get("evidence_reviews", []):
         if review := log.get("model_output"):
             lines.append(f"  证据复核 {log['code']}  {review}")
+    for person in result.get("person_evidence", []):
+        lines.append(
+            f"  人物证据 {person['person_id']} @{person['location']}（{person['appearance']}） | "
+            f"安全帽 {person['P01']['helmet']} / 帽带 {person['P01']['chin_strap']} | "
+            f"反光衣 {person['P02']['reflective_vest']} | 高处作业 {person['P03']['work_at_height']} | "
+            f"安全带 {person['P03']['harness']} / 系挂 {person['P03']['tie_off']}"
+        )
+    for recheck in result.get("scene_rechecks", []):
+        lines.append(f"  删除后场景复查 {recheck['scene_group']} | {recheck.get('error') or recheck['status']}")
     for check_index, audit in enumerate(audit_checks(result), 1):
-        lines.append(f"  独立检查 {check_index}")
+        lines.append(f"  独立检查 {check_index}" + (" · 整图漏检检测" if audit.get("scope") == "omission" else ""))
         for round_log in audit["rounds"]:
             number = round_log["round"]
             lines.append(f"  主 Agent 第{number}次判断  " + describe(round_log["main_prediction"], sources))
@@ -821,6 +999,7 @@ def _run(args: argparse.Namespace, session: OllamaModelSession, audit_model: str
                       "red_team": args.red_team, "image_directory": str(image_dir), "label_file": str(label_file),
                       "recognition_options": {**OPTIONS, "num_predict": 4096}, "image_count": len(images),
                       "max_findings": 10, "localization": False, "audit_enabled": auditor is not None,
+                      "person_evidence": "per_person_P01_P02_P03", "deletion_scene_recheck": True,
                       "main_runtime": runtime_options(args, "main"),
                       "audit_runtime": runtime_options(args, "audit") if auditor else None,
                       "model_residency": "one_at_a_time"},
@@ -885,7 +1064,7 @@ def make_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=DEFAULT_DATASET, help="包含知识库和测试图片的题目目录")
     parser.add_argument("--red_team", action="store_true", help="使用测试图片/红队测试中的照片，复用开发集同名标注")
-    parser.add_argument("--mode", choices=("scene-first", "direct"), default="direct", help="直接检查全部类型（默认），或先做场景初筛")
+    parser.add_argument("--mode", choices=("scene-first", "direct"), default="scene-first", help="先做场景初筛并检查对应类型（默认），或用 direct 直接检查全部类型")
     parser.add_argument(
         "--model", "--main-model", default=DEFAULT_MAIN_MODEL,
         help=f"本机 Ollama 主模型标签，默认 {DEFAULT_MAIN_MODEL}",

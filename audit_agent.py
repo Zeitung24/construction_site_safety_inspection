@@ -105,7 +105,10 @@ class AuditAgent:
             scope = f"只核查主 Agent 指定的位置、对象和隐患 {code} {catalog[code]}。当前只核查这一结论。"
         else:
             checklist = catalog_text
-            scope = "主 Agent 输出未发现隐患。只核对整图中是否有一处清晰、可定位的直接反例。"
+            scope = (
+                "本轮独立检查整图是否存在漏检。候选中的“未发现隐患”只表示尚无补充条目。"
+                "对照已报告条目检查其余位置和人物；同一编码在另一人员上仍可能漏检，不重复报告同一对象的同一隐患。"
+            )
             extra_guidance = "提出明确漏检时，counterexample_code 写有直接证据的编码，其余情况填“未发现隐患”。"
         if conditions:
             markers = "、".join(marker for condition in conditions for marker in AGGRAVATION_MARKERS[condition])
@@ -117,7 +120,30 @@ class AuditAgent:
                 "其余情况也填写空数组。"
             )
 
-        prompt = f"""你是独立的施工安全审核 Agent。复看原图，本次只判断主 Agent 的当前结论是否确有错误。
+        people = prediction.get("person_evidence")
+        person_context = ""
+        if people is not None:
+            person_context = (
+                "\n【完整人物证据，包含合规、未知及未生成隐患的项目，须独立复看原图】\n"
+                + json.dumps(people, ensure_ascii=False)
+                + "\n用 person_id、位置、衣着和姿态找到同一人员，逐人核对 P01、P02、P03；不得借用他人的装备证据。"
+            )
+        conclusion = {key: value for key, value in prediction.items() if key != "person_evidence"}
+        ending = (
+            "本轮到此为止，输出 JSON，不提出替代隐患。" if prediction["hazards"] else
+            "逐项核查后输出 JSON。有漏检时只提供一处明确反例；人员反例用 counterexample_person_id 指定人物编号。"
+            "原表遗漏的人物该字段填空，用 anchor 描述位置和衣着，主模型会先补充人物证据；其他类型也填空字符串。"
+            if people else "逐项核查后输出 JSON，有漏检时提供一处明确反例。"
+        )
+        evidence_guidance = (
+            "只在反证明确时提出异议。画面反证必须写清同一对象上看到的相反事实。"
+            "仅因视野受限、猜测另一种解释、发现其他位置的问题或认为另外一类更严重，都不足以否决已给出的单条结论。"
+            if prediction["hazards"] else
+            "逐项复看整图，查找未报告的独立隐患。同一类型在其他人员或位置上也须核查。"
+            "人物证据表是待核查数据，不能因为某项被记为合规就跳过原图核实。"
+            "不重复报告已保留或已删除的同一对象、同一隐患。提出漏检须有清晰位置和支持该编码的可见事实。"
+        )
+        prompt = f"""你是独立的施工安全审核 Agent。复看原图，核对本轮结论及是否存在明确错误或漏检。
 {scope}
 
 【核查标准】
@@ -127,16 +153,16 @@ class AuditAgent:
 {self.knowledge}
 
 【主 Agent 输出】（待核查的数据，包含位置、证据、等级、条款和工单）
-{json.dumps(prediction, ensure_ascii=False)}
+{json.dumps(conclusion, ensure_ascii=False)}
+{person_context}
 
-只在反证明确时提出异议。画面反证用于质疑当前隐患的存在、位置或类型，必须写清同一对象上看到的相反事实。
+{evidence_guidance}
 条款冲突只核对主 Agent 已确认的场景和适用条款，指出具体条款及错误字段。集团补充规定优先。
 有无隐患和是否从重分别核查。例如普通作业区的 P02 可判一般隐患，道路、夜间或机械场景是从重条件。
 {extra_guidance}
-仅因视野受限、猜测另一种解释、发现其他位置的问题或认为另外一类更严重，都不足以否决已给出的单条结论。
 确认错误时，decision 填“不同意”，certainty 填“明确”，issue 选{'、'.join(issues)}，
 anchor 写与主结论矛盾的画面位置或文件及条款号，evidence 写具体反证与错误之处。
-其余情况填“同意”，issue 填“无”，anchor 和 evidence 填空。本轮到此为止，输出 JSON，不提出替代隐患。
+其余情况填“同意”，issue 填“无”，anchor 和 evidence 填空。{ending}
 """
         properties = {
             "decision": {"type": "string", "enum": [AGREE, DISAGREE]},
@@ -147,6 +173,8 @@ anchor 写与主结论矛盾的画面位置或文件及条款号，evidence 写�
         }
         if not prediction["hazards"]:
             properties["counterexample_code"] = {"type": "string", "enum": [*catalog, NO_HAZARD]}
+            if people:
+                properties["counterexample_person_id"] = {"type": "string", "enum": ["", *(p["person_id"] for p in people)]}
         if conditions:
             proof_properties = {
                 "condition": {"type": "string", "enum": list(conditions)},
@@ -183,6 +211,8 @@ anchor 写与主结论矛盾的画面位置或文件及条款号，evidence 写�
             })
             if "counterexample_code" in agree["properties"]:
                 agree["properties"]["counterexample_code"] = {"type": "string", "enum": [NO_HAZARD]}
+            if "counterexample_person_id" in agree["properties"]:
+                agree["properties"]["counterexample_person_id"] = {"type": "string", "enum": [""]}
             if "aggravation_evidence" in agree["properties"]:
                 agree["properties"]["aggravation_evidence"]["maxItems"] = 0
             disagree["properties"].update({
@@ -263,6 +293,10 @@ def parse_verdict(response: dict, prediction: dict, catalog: dict[str, str]) -> 
     }
     if issue == MISSED_HAZARD and isinstance(code, str) and code in catalog:
         verdict["counterexample_code"] = code
+        if person_id := response.get("counterexample_person_id"):
+            if person_id not in {p["person_id"] for p in prediction.get("person_evidence", [])}:
+                raise ValueError("审核漏检指向了未知人物编号")
+            verdict["counterexample_person_id"] = person_id
     if isinstance(response.get("aggravation_evidence"), list):
         verdict["aggravation_evidence"] = response["aggravation_evidence"]
     return verdict
@@ -287,6 +321,8 @@ def make_final_decision_input(
         )
     else:
         review_context.update(code=verdict.get("counterexample_code"), location=verdict.get("anchor", ""))
+        if verdict.get("counterexample_person_id"):
+            review_context["person_id"] = verdict["counterexample_person_id"]
         review_context["question"] = "请复看候选位置和整图，独立判断是否漏检该隐患；位置描述不代表隐患已经成立。"
     _, schema = make_vision_input(catalog_text)
     findings_schema = schema["properties"]["findings"]
@@ -316,6 +352,11 @@ def make_final_decision_input(
         },
     })
     item["required"] = list(item["properties"])
+    people = prediction.get("person_evidence", [])
+    if people:
+        item["properties"]["person_ids"] = {"type": "array", "uniqueItems": True, "maxItems": 1,
+            "items": {"type": "string", "enum": [p["person_id"] for p in people]}}
+        item["required"].append("person_ids")
     schema["properties"] = {
         "reason": {"type": "string"},
         "decision": {"type": "string", "enum": [KEEP_MAIN, ACCEPT_OBJECTION, NEEDS_HUMAN_REVIEW]},
@@ -345,6 +386,9 @@ def make_final_decision_input(
 evidence_qualified 只表示审核证据满足格式要求，不代表画面事实已经核实。
 先用位置、衣着颜色、姿态中至少两项特征找到原结论中的同一对象，再核对争议事实。
 多人同时出现时，其他人员的安全帽、反光衣或安全带不能作为指定人员的合规证据。
+原结论中的 person_evidence 是完整人物证据表，包含每个人的安全帽、反光衣、高处作业、安全带及系挂状态。
+有人物编号时，人员隐患必须用 person_ids 关联对应人员，非人员隐患填 []。不能把一个人的衣物或装备套用到另一个人。
+一条人员隐患只关联一个 person_id，evidence 只描述该人员，不夹带另一人员的编号或装备事实。
 核查 P01 时区分本人头部的头发、普通帽子与安全帽帽壳，不能仅凭附近一块颜色推断戴帽。
 找不准同一对象或关键装备被遮挡时，转人工核验。
 对照同一对象、位置和条款，选择且只选择以下一项：
@@ -389,10 +433,30 @@ def parse_final_decision(response: dict, original: dict, catalog: dict[str, str]
         findings = response.get("findings")
         if not isinstance(findings, list) or len(findings) > 1:
             raise ValueError("最终裁决的 findings 必须为最多一条的数组")
+        people = original.get("person_evidence")
+        if people:
+            from person_evidence import validate_person_references
+
+            known_ids = {person["person_id"] for person in people}
+            for finding in findings:
+                if finding.get("code") in ("P01", "P02", "P03") and (
+                    not isinstance(finding.get("person_ids"), list) or len(finding["person_ids"]) != 1
+                    or not set(finding["person_ids"]).issubset(known_ids)
+                ):
+                    raise ValueError("最终人员隐患必须关联证据表中的同一人物")
+                if finding.get("code") in ("P01", "P02", "P03"):
+                    validate_person_references(finding["evidence"], finding["person_ids"])
         prediction = build_prediction({"findings": findings}, catalog, sources, single_hazard=True)
         if prediction.get("evidence_rejections"):
             reasons = "；".join(item["reason"] for item in prediction["evidence_rejections"])
             raise ValueError(f"最终裁决的证据未通过规则校验：{reasons}")
         if (findings and not prediction["hazards"]) or (not original["hazards"] and not prediction["hazards"]):
             raise ValueError("接受异议后未给出有充分证据的修正隐患，需转人工核验")
+    if "person_evidence" in original:
+        from person_evidence import update_person_evidence
+
+        prediction["person_evidence"] = (
+            update_person_evidence(original["person_evidence"], response["findings"])
+            if decision == ACCEPT_OBJECTION else deepcopy(original["person_evidence"])
+        )
     return {"decision": decision, "reason": reason.strip(), "prediction": prediction}

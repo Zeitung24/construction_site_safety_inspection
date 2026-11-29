@@ -282,13 +282,16 @@ class AuditFlowTests(unittest.TestCase):
                 self.assertNotIn("main_final_decision", row["audit"])
                 self.assertFalse(main.calls)
 
-    def test_predict_one_does_not_recheck_ppe_after_final_decision(self):
+    def test_final_replacement_collects_person_evidence_and_rechecks_deleted_scene(self):
+        from test_person_evidence import person
+
         main = ScriptedOllama([
             {"findings": [self.finding("C02")]},
             final_response(ACCEPT_OBJECTION, [self.finding()], "该处地面不构成 C02，但左侧人员清楚可见未戴帽。"),
+            {"person_evidence": [person()]}, {"findings": []},
         ])
         reviewer = ScriptedOllama([
-            objection(anchor="画面右侧地面", evidence="该处地面清洁干燥，原 C02 不成立。"), AGREEMENT,
+            objection(anchor="画面右侧地面", evidence="该处地面清洁干燥，原 C02 不成立。"), AGREEMENT, AGREEMENT,
         ])
         row = predict_one(
             DEFAULT_DATASET / "测试图片" / "开发集" / "IMG_5716ea44.jpg", main,
@@ -296,10 +299,12 @@ class AuditFlowTests(unittest.TestCase):
         )
         self.assertIsNone(row["error"])
         self.assertEqual(row["prediction"]["hazards"][0]["code"], "P01")
-        self.assertEqual(len(main.calls), 2)
-        self.assertEqual(len(reviewer.calls), 2)
+        self.assertEqual(len(main.calls), 4)
+        self.assertEqual(len(reviewer.calls), 3)
         self.assertTrue(row["audits"][-1]["omission_check"])
-        self.assertEqual(row["model_calls"], 4)
+        self.assertEqual(row["model_calls"], 7)
+        self.assertEqual(row["scene_rechecks"][0]["scene_group"], "C")
+        self.assertEqual(row["prediction"]["hazards"][0]["person_ids"], ["person_1"])
 
     def test_metrics_separate_final_decisions_from_audit_calls(self):
         initial = self.prediction()

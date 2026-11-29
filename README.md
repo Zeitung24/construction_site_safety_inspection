@@ -8,12 +8,15 @@
 
 GitHub链接： https://github.com/Zeitung24/construction_site_safety_inspection.git
 
+目前本GitHub库属于private，如需访问请联系作者：zhangzetong2023@163.com
+
 ## 主要文件
 
 | 文件或目录 | 功能 |
 | --- | --- |
 | [app.py](app.py) | 网站入口：公众提交、安全员登录、后台任务、记录查询和工单接口。 |
 | [hazard_recognizer.py](hazard_recognizer.py) | 图片识别入口、Ollama 客户端、隐患证据校验和规范规则。 |
+| [person_evidence.py](person_evidence.py) | 逐人人物证据、可见程度校验，以及 P01/P02/P03 隐患与人物编号的关联。 |
 | [audit_agent.py](audit_agent.py) | 审核 Agent 的提示词、反证校验和争议裁决协议。 |
 | [work_orders.py](work_orders.py) | 工单生成、编辑、期限计算、确认下发、整改复核和 Word 导出。 |
 | [hazard_annotations.py](hazard_annotations.py) | 隐患区域坐标校验与红框绘制，每条隐患最多一个框。 |
@@ -107,7 +110,7 @@ AUDIT_MODEL="haervwe/GLM-4.6V-Flash-9B:latest" \
 ## 网站处理流程
 
 1. **接收提交**：照片与可选说明保存后，前台立即显示感谢反馈；纯文字问题走知识库问答，在前台展示答案及条款。
-2. **识别与独立审核**：主 Agent 提取多条候选，程序核验证据，审核 Agent 逐条复看并检查明显漏检；有异议时由主 Agent 再看原图，保留、修正或转人工核实。
+2. **识别与独立审核**：主 Agent 先判断场景（可多选），再从对应隐患清单提取多条候选；无法确定场景时检查完整清单。人员场景下，逐人编号并分别记录 P01/P02/P03 的安全帽、帽带、反光衣、作业高度、安全带及系挂证据，包括合规和未知状态，再生成对应隐患。审核 Agent 接收完整人物证据并逐条复看；有异议时由主 Agent 再看原图裁决。删除条目后复查同场景的其他隐患，新发现的条目也要送审；逐条审核后另执行一次整图漏检检测，覆盖其他位置及同编码的其他人员。
 3. **生成工单**：规则引擎计算等级、依据、整改措施、责任岗位和期限，一图一张“待确认”工单；最终条目逐条绘制红框。
 4. **人工确认与闭环**：安全员编辑、核实后才能下发；支持整改照片、复核及闭环。网页、Word 和打印使用同一份工单，删除隐患同步移除对应红框。
 
@@ -119,28 +122,28 @@ AUDIT_MODEL="haervwe/GLM-4.6V-Flash-9B:latest" \
 
 ```bash
 # 开发集：默认双模型 / 仅主模型
-.venv/bin/python evaluate_dev.py
-.venv/bin/python evaluate_dev.py --no-audit
+.venv/bin/python evaluate_dev.py --output Qwen_GLM_scene_first.json
+.venv/bin/python evaluate_dev.py --no-audit --output Qwen_scene_first.json
 
 # 红队照片：默认双模型 / 仅主模型
-.venv/bin/python evaluate_dev.py --red_team
-.venv/bin/python evaluate_dev.py --red_team --no-audit
+.venv/bin/python evaluate_dev.py --red_team --output Qwen_GLM_red_team.json
+.venv/bin/python evaluate_dev.py --red_team --no-audit --output Qwen_red_team.json
 
 # 文字问答开发集：默认双模型 / 仅主模型
 .venv/bin/python q_and_a.py --evaluate
 .venv/bin/python q_and_a.py --evaluate --no-audit
 ```
 
-可用 `--main-model`、`--audit-model` 指定模型，`--limit 3` 试跑，`--output 路径.json` 指定报告；全部参数见各脚本的 `--help`。单个问题可运行 `.venv/bin/python q_and_a.py --question "建筑垃圾多久清运？"`。
+图片评测默认使用 `scene-first`，先判断场景，再检查对应隐患类型；可用 `--mode direct` 直接检查全部类型。可用 `--main-model`、`--audit-model` 指定模型，`--limit 3` 试跑，`--output 路径.json` 指定报告；全部参数见各脚本的 `--help`。单个问题可运行 `.venv/bin/python q_and_a.py --question "建筑垃圾多久清运？"`。
 
-报告默认保存在 `evaluation_result/`，开头依次为中文摘要 `summary`、完整统计 `metrics`。图片报告含整图无多报的查准率、覆盖全部标注的查全率、各类型 TP/FP/FN、无隐患误报率及等级正确率；问答报告按参考关键点覆盖评分。红队评测复用开发集同名标注，默认报告名另加 `_red_team` 后缀。
+报告默认保存在 `evaluation_result/`，开头依次为中文摘要 `summary`、完整统计 `metrics`。图片报告含整图无多报的查准率、覆盖全部标注的查全率、各类型 TP/FP/FN、无隐患误报率及等级正确率；`person_evidence` 保存逐人人物证据，隐患的 `person_ids` 关联对应人员，`scene_rechecks` 记录接受异议删除条目后的同场景复查。问答报告按参考关键点覆盖评分。红队评测复用开发集同名标注，默认报告名另加 `_red_team` 后缀。
 
 红队图片每边裁去 2%～5%、亮度保留 60%～80%、RGB 各通道加入 ±10～20 的独立均匀噪声。重新生成方法见 [红队测试说明](AI岗位动手题-随手拍隐患识别/AI岗位动手题/测试图片/红队测试/说明.md)。
 
 自动化测试无需调用 Ollama：
 
 ```bash
-.venv/bin/python -m unittest test_web_app test_audit_flow test_q_and_a test_evaluate_dev test_ollama_runtime
+.venv/bin/python -m unittest test_person_evidence test_web_app test_audit_flow test_q_and_a test_evaluate_dev test_ollama_runtime
 ```
 
 ## AI 编程工具

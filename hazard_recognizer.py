@@ -21,7 +21,7 @@ UNKNOWN_SCENE = "UNKNOWN"
 SCENE_GROUPS = {
     "P": ("人员防护", "可观察到施工人员的头部、上身或高处作业状态。"),
     "M": ("材料堆放与加工", "可见独立堆料、临时存放或加工区。留意塔吊作业范围或在建楼体旁的材料区，码放整齐也可入选。正在安装绑扎的钢筋不等同于堆料。"),
-    "C": ("场容与建筑垃圾", "作业面或道路有可辨认的垃圾堆积、明显积水、泥泞或大量散落物料。正常开挖土、作业工具或少量浮尘本身不足以入选。"),
+    "C": ("场容与建筑垃圾", "作业面或道路有可辨认的垃圾堆积、明显积水、泥泞或大量散落物料。正常开挖土、作业工具或少量浮尘本身不足以入选。正常建筑材料不是垃圾。"),
     "S": ("临边与洞口", "可见有坠落可能的楼层边缘、基坑、楼梯口或洞口。"),
     "E": ("施工用电", "可见施工临时电线、插座、接线板或临时供电设施。"),
     "F": ("动火作业", "可见焊接、切割等动火活动，或有明确线索表明现场正在准备该项作业。"),
@@ -162,7 +162,7 @@ def make_vision_input(
     )
     checks = [
         *(f"- {note}" for note in ppe_checks),
-        "- M01 包含材料混放和堆料区未设标识牌。结合可见区域判断，留意 M01 和 C01 的区别。",
+        "- M01 包含材料混放并且没有设标识牌。结合可见区域判断，留意 M01 和 C01 的区别。",
         "- P03 的高度门槛为 2 米及以上。F01 对照规范检查动火点 5 米内是否可见灭火器，注意视野覆盖。",
     ]
     if scene_groups and UNKNOWN_SCENE not in scene_groups:
@@ -180,7 +180,7 @@ def make_vision_input(
             "M": (
                 "先区分材料堆放或加工区域与正在安装的构件。"
                 "M01 包含混放或可检查的堆料区无标识牌，标识牌所在位置出画时不能确认缺失。",
-                "M02 需要同时确认堆料或加工区位于塔吊作业范围内或紧邻在建楼体，且上方可见范围内无防护棚。"
+                "M02 需要确认堆料或加工区位于塔吊作业范围内或着附近有在建楼体，且上方可见范围内无防护棚。"
                 "即使码放整齐也检查这一项。",
             ),
             "C": (
@@ -436,6 +436,10 @@ def build_prediction(
         for field in ("location", "evidence"):
             if not isinstance(finding.get(field), str) or not finding[field].strip():
                 raise ValueError(f"{code} 的 {field} 为空或格式错误")
+        if "person_ids" in finding and (not isinstance(finding["person_ids"], list) or any(
+            not isinstance(person_id, str) or not person_id for person_id in finding["person_ids"]
+        )):
+            raise ValueError("person_ids 必须为人物编号数组")
         conditions = finding.get("conditions")
         if not isinstance(conditions, list) or any(scene not in SCENES for scene in conditions):
             raise ValueError(f"{code} 的场景格式错误")
@@ -464,6 +468,11 @@ def build_prediction(
             "evidence": "；".join(dict.fromkeys(item["evidence"] for item in occurrences)),
             "conditions": sorted({scene for item in occurrences for scene in item["conditions"]}),
         }
+        person_ids = list(dict.fromkeys(person_id for item in occurrences for person_id in item.get("person_ids", [])))
+        if person_ids:
+            if code not in PEOPLE_CODES or any(not isinstance(person_id, str) for person_id in person_ids):
+                raise ValueError("人物编号只能关联人员防护隐患")
+            observation["person_ids"] = person_ids
         if status == "已发现":
             confirmed.append(apply_rules(observation, catalog[code], sources))
         else:
@@ -612,7 +621,7 @@ class Ollama:
             "stream": False,
             "think": False,
             "format": schema,
-            "options": {**OPTIONS, "num_predict": 4096} if output_limit > 1 else OPTIONS,
+            "options": {**OPTIONS, "num_predict": 4096} if output_limit > 1 or "person_evidence" in properties else OPTIONS,
         })
 
 
@@ -653,7 +662,7 @@ def recognize_photo(image: Path, main: Ollama, reviewer: Ollama, dataset: Path) 
     try:
         catalog, sources, catalog_text = load_knowledge(dataset)
         auditor = AuditAgent(reviewer, load_audit_knowledge(dataset, sources), compact_output=True)
-        return predict_one(image, main, catalog_text, catalog, sources, None, auditor=auditor, localize=True)
+        return predict_one(image, main, catalog_text, catalog, sources, make_scene_input(), auditor=auditor, localize=True)
     except (OSError, RuntimeError, ValueError, KeyError, TypeError) as error:
         return {"image": image.name, "model_calls": 0, "prediction": None, "error": str(error),
                 "agent_trace": [], "audits": [], "elapsed_seconds": round(perf_counter() - started, 3)}

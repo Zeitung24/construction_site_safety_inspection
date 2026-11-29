@@ -16,6 +16,7 @@ from evaluate_dev import (
 )
 from hazard_recognizer import build_prediction, load_knowledge, make_scene_input
 from test_audit_flow import AGREEMENT, ScriptedOllama
+from test_person_evidence import person
 
 
 class EvaluationTests(unittest.TestCase):
@@ -53,7 +54,7 @@ class EvaluationTests(unittest.TestCase):
         args = make_parser().parse_args([])
         self.assertEqual(args.model, DEFAULT_MAIN_MODEL)
         self.assertEqual(args.audit_model, DEFAULT_AUDIT_MODEL)
-        self.assertEqual(args.mode, "direct")
+        self.assertEqual(args.mode, "scene-first")
         self.assertFalse(args.no_audit)
         self.assertFalse(args.red_team)
         self.assertTrue(make_parser().parse_args(["--no-audit"]).no_audit)
@@ -61,7 +62,7 @@ class EvaluationTests(unittest.TestCase):
     def test_single_agent_keeps_all_verified_types_without_audit_or_localization(self):
         main = ScriptedOllama([
             {"findings": [self.finding("P01"), self.finding("C01"), self.finding("C02")]},
-            {"ppe_observation": "头部清晰且未佩戴安全帽"},
+            {"person_evidence": [person()]},
         ])
         result = self.predict(main)
         self.assertIsNone(result["error"])
@@ -101,12 +102,12 @@ class EvaluationTests(unittest.TestCase):
     def test_rejected_ppe_does_not_drop_an_independent_hazard(self):
         main = ScriptedOllama([
             {"findings": [self.finding("P02"), self.finding("C01")]},
-            {"ppe_observation": "可见反光衣"},
+            {"person_evidence": [person(helmet="已佩戴")]},
         ])
         result = self.predict(main)
         self.assertIsNone(result["error"])
         self.assertEqual([h["code"] for h in result["prediction"]["hazards"]], ["C01"])
-        self.assertEqual(result["prediction"]["evidence_rejections"][0]["code"], "P02")
+        self.assertEqual(result["prediction"]["person_evidence"][0]["P02"]["reflective_vest"], "已穿着")
 
     def test_scene_routing_retains_multiple_findings_in_selected_groups(self):
         request = make_scene_input()
@@ -120,7 +121,7 @@ class EvaluationTests(unittest.TestCase):
         self.assertEqual(len(result["prediction"]["hazards"]), 2)
 
     def test_no_audit_cli_never_loads_audit_knowledge_or_constructs_audit_client(self):
-        main = self.client([{"findings": [self.finding()]}])
+        main = self.client([{"scene_groups": ["C"]}, {"findings": [self.finding()]}])
         with TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
             output = Path(directory) / "solo.json"
             args = make_parser().parse_args(["--no-audit", "--limit", "1", "--output", str(output)])
@@ -133,6 +134,8 @@ class EvaluationTests(unittest.TestCase):
         self.assertTrue(factory.call_args.kwargs["cpu_fallback"])
         self.assertIsNone(report["audit_model"])
         self.assertFalse(report["inference"]["audit_enabled"])
+        self.assertEqual(report["inference"]["mode"], "scene-first")
+        self.assertEqual(report["results"][0]["scene_routing"]["candidate_codes"], ["C01", "C02"])
         self.assertEqual(report["status"], "scored")
         self.assertEqual(list(report)[:2], ["summary", "metrics"])
         self.assertTrue(any("隐患查准率（整张照片无多报）" in line for line in report["summary"]))
@@ -182,7 +185,7 @@ class EvaluationTests(unittest.TestCase):
                 self.assertNotEqual(main.calls[0][0], (DEFAULT_DATASET / "测试图片" / "开发集" / image.name).read_bytes())
 
     def test_red_team_default_report_is_separate_from_development_report(self):
-        main = self.client([{"findings": [self.finding()]}], DEFAULT_MAIN_MODEL)
+        main = self.client([{"scene_groups": ["C"]}, {"findings": [self.finding()]}], DEFAULT_MAIN_MODEL)
         with TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
             reports = Path(directory)
             development_report = reports / "qwen3.5_9b-q4_K_M.json"
@@ -206,7 +209,7 @@ class EvaluationTests(unittest.TestCase):
             factory.assert_not_called()
 
     def test_default_cli_runs_qwen_and_glm_and_saves_all_checks(self):
-        main = self.client([{"findings": [self.finding()]}], DEFAULT_MAIN_MODEL)
+        main = self.client([{"scene_groups": ["C"]}, {"findings": [self.finding()]}], DEFAULT_MAIN_MODEL)
         reviewer = self.client([AGREEMENT, AGREEMENT], DEFAULT_AUDIT_MODEL)
         with TemporaryDirectory() as directory, redirect_stdout(io.StringIO()):
             output = Path(directory) / "dual.json"
@@ -222,6 +225,8 @@ class EvaluationTests(unittest.TestCase):
         self.assertIs(factory.call_args_list[0].kwargs["memory_session"], factory.call_args_list[1].kwargs["memory_session"])
         self.assertEqual(report["metrics"]["audit"]["checks"], 2)
         self.assertEqual(report["metrics"]["audit"]["model_calls"], 2)
+        self.assertEqual(report["inference"]["mode"], "scene-first")
+        self.assertEqual(report["results"][0]["scene_routing"]["groups"], ["C"])
         self.assertEqual(list(report)[:2], ["summary", "metrics"])
         self.assertTrue(any("审核调用 2 次" in line for line in report["summary"]))
 

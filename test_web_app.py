@@ -21,6 +21,7 @@ from app import THANK_YOU, create_app
 from hazard_annotations import apply_localization, render_annotations, validate_boxes
 from hazard_recognizer import Ollama, build_prediction, load_knowledge, localize_hazards, recognize_photo
 from q_and_a import DEFAULT_DATASET
+from test_person_evidence import person
 from work_orders import display_time, edit_work_order, issue_work_order, make_work_order, parse_time, refresh_deadlines
 
 
@@ -446,7 +447,10 @@ class RecognitionTests(unittest.TestCase):
 
     def test_multiple_verified_hazards_are_individually_audited_and_merged(self):
         ppe = finding("P01", evidence="左侧工人裸露头部清晰可见。")
-        main = ScriptedVision([{"findings":[ppe, finding("C01")]}, {"ppe_observation":"头部清晰且未佩戴安全帽"}, localization_response(2)])
+        main = ScriptedVision([
+            {"scene_groups": ["P", "C"]}, {"findings": [ppe, finding("C01")]},
+            {"person_evidence": [person()]}, localization_response(2),
+        ])
         agreement = {"decision":"同意", "certainty":"明确", "issue":"无", "anchor":"", "evidence":""}
         reviewer = ScriptedVision([agreement, agreement, agreement])
         with TemporaryDirectory() as directory, patch("audit_agent.load_audit_knowledge", return_value="测试规定"):
@@ -454,20 +458,22 @@ class RecognitionTests(unittest.TestCase):
             path.write_bytes(b"test image")
             result = recognize_photo(path, main, reviewer, DEFAULT_DATASET)
         self.assertIsNone(result["error"])
+        self.assertEqual(result["scene_routing"]["groups"], ["P", "C"])
+        self.assertEqual(result["scene_routing"]["candidate_codes"], ["P01", "P02", "P03", "C01", "C02"])
         self.assertEqual(len(result["prediction"]["hazards"]), 2)
         self.assertEqual(result["prediction"]["work_order"]["responsible"], "项目负责人")
         self.assertEqual(len(reviewer.calls), 3)
-        self.assertEqual(result["model_calls"], 6)
-        self.assertEqual(len(result["agent_trace"]), 7)
+        self.assertEqual(result["model_calls"], 7)
+        self.assertEqual(len(result["agent_trace"]), 8)
         self.assertTrue(result["audits"][-1]["omission_check"])
-        self.assertIn("尚未报告的隐患类别", reviewer.calls[-1])
+        self.assertEqual({h["code"] for h in result["audits"][-1]["initial"]["reported_hazards"]}, {"P01", "C01"})
         self.assertIn("最终保留的隐患定位红框", main.calls[-1])
         self.assertEqual(result["localization"]["status"], "completed")
         self.assertEqual(result["prediction"]["hazards"][0]["bounding_boxes"], [[100, 200, 350, 600]])
 
     def test_omission_review_can_add_an_independent_hazard_to_the_same_order(self):
         main = ScriptedVision([
-            {"findings": [finding("P01")]}, {"ppe_observation": "头部清晰且未佩戴安全帽"},
+            {"scene_groups": ["P"]}, {"findings": [finding("P01")]}, {"person_evidence": [person()]},
             {"decision": "接受异议", "reason": "复看右下角，可确认废弃包装物及碎砖堆积。", "findings": [finding("C01")]},
             localization_response(2),
         ])
@@ -481,12 +487,13 @@ class RecognitionTests(unittest.TestCase):
             path.write_bytes(b"test")
             result = recognize_photo(path, main, reviewer, DEFAULT_DATASET)
         self.assertIsNone(result["error"])
+        self.assertEqual(result["scene_routing"]["candidate_codes"], ["P01", "P02", "P03"])
         self.assertEqual({h["code"] for h in result["prediction"]["hazards"]}, {"P01", "C01"})
         self.assertEqual(result["prediction"]["work_order"]["responsible"], "项目负责人")
 
     def test_unresolved_candidate_is_preserved_as_a_visibly_pending_order_line(self):
         main = ScriptedVision([
-            {"findings": [finding("P01")]}, {"ppe_observation": "头部清晰且未佩戴安全帽"},
+            {"scene_groups": ["UNKNOWN"]}, {"findings": [finding("P01")]}, {"person_evidence": [person()]},
             {"decision": "待人工核验", "reason": "同一人员的头部被局部遮挡，无法解决争议。", "findings": []},
             localization_response(),
         ])
@@ -499,6 +506,8 @@ class RecognitionTests(unittest.TestCase):
             path = Path(directory)/"test.jpg"
             path.write_bytes(b"test")
             result = recognize_photo(path, main, reviewer, DEFAULT_DATASET)
+        self.assertIsNone(result["error"])
+        self.assertEqual(set(result["scene_routing"]["candidate_codes"]), set(CATALOG))
         draft = make_work_order({**result["prediction"], "sources": SOURCES}, "TEST-MANUAL", "2026-01-01T00:00:00+00:00")
         self.assertTrue(draft["requires_manual_review"])
         self.assertEqual(draft["hazards"][0]["status"], "待人工确认")
